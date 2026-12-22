@@ -1,0 +1,57 @@
+{
+ "challenge": "Challenge.lean",
+ "sha256": "1f5acca3e3e305e174e7fe740d1d858c9d809297b3bc3d3dbeec365ee52b5d2c",
+ "batches": {
+  "part-1": [
+   "D01",
+   "D02",
+   "D03",
+   "D04"
+  ]
+ },
+ "declarations": [
+  {
+   "id": "D01",
+   "key": "WeightedMean.meanValue",
+   "kind": "def",
+   "start_line": 14,
+   "end_line": 15,
+   "source": "/-- The mean of a function over `[0, 1]` (`eq:mean`). -/\nnoncomputable def meanValue (f : ℝ → ℝ) : ℝ := ∫ x in (0 : ℝ)..1, f x\n",
+   "marks": [
+    {
+     "mark": "D01.1",
+     "what": "integral",
+     "token": "∫",
+     "line": "noncomputable def meanValue (f : ℝ → ℝ) : ℝ := ∫ x in (0 : ℝ)..1, f x"
+    }
+   ]
+  },
+  {
+   "id": "D02",
+   "key": "WeightedMean.Weight",
+   "kind": "structure",
+   "start_line": 17,
+   "end_line": 22,
+   "source": "/-- A weight: a continuous function, bounded below by `ε`, of mean one (`def:weight`). -/\nstructure Weight (ε : ℝ) where\n  fn : ℝ → ℝ\n  cont : Continuous fn\n  lower : ∀ x, ε ≤ fn x\n  mean_one : meanValue fn = 1\n",
+   "marks": []
+  },
+  {
+   "id": "D03",
+   "key": "WeightedMean.Weight.average",
+   "kind": "def",
+   "start_line": 24,
+   "end_line": 26,
+   "source": "/-- The weighted mean of a function (`def:weight`). -/\nnoncomputable def Weight.average {ε : ℝ} (w : Weight ε) (f : ℝ → ℝ) : ℝ :=\n  meanValue (fun x ↦ w.fn x * f x)\n",
+   "marks": []
+  },
+  {
+   "id": "D04",
+   "key": "WeightedMean.average_bounded",
+   "kind": "theorem",
+   "start_line": 30,
+   "end_line": 34,
+   "source": "/-- **Theorem 2.1** (`thm:bounded`). A weighted mean of a bounded function has the same bound. -/\ntheorem average_bounded {ε : ℝ} (hε : 0 < ε) (w : Weight ε) (f : ℝ → ℝ) (C : ℝ)\n    (hf : Continuous f) (hC : ∀ x ∈ Icc (0 : ℝ) 1, |f x| ≤ C) :\n    |w.average f| ≤ C := by\n  sorry\n",
+   "marks": []
+  }
+ ]
+}

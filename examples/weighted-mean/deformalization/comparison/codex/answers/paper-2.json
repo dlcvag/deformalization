@@ -1,0 +1,18 @@
+{
+ "items": [
+  {
+   "id": "WeightedMean.Weight.average",
+   "verdict": "same",
+   "why": "Both define the weighted mean as the integral of wf over [0,1]. The quoted lines are correct, and the note accurately accounts for the continuity convention on line 15.",
+   "claims": [
+    {
+     "severity": "remark",
+     "lean": "(w : Weight ε) (f : ℝ → ℝ) : ℝ :=\n  meanValue (fun x ↦ w.fn x * f x)",
+     "text": "For a continuous function $f$ on $\\R$, let",
+     "problem": "Lean defines the weighted mean for arbitrary real-valued functions, while the paper introduces m for continuous functions. The definitions agree throughout the paper's stated setting.",
+     "correction": "No change is needed. The note already explains the scope of the agreement."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,441 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\directlua{luaotfload.add_fallback("leanfallback", {"file:STIXTwoMath-Regular.otf:mode=harf;"})}
+\setmainfont{TeX Gyre Pagella}[RawFeature={fallback=leanfallback}]
+\setsansfont{TeX Gyre Heros}
+\setmathfont{STIXTwoMath-Regular.otf}
+\setmonofont{TeX Gyre Cursor}[RawFeature={fallback=leanfallback},Scale=0.91]
+\usepackage{amsmath}
+\usepackage{fvextra,newunicodechar}
+\usepackage{xcolor,needspace,enumitem,booktabs,longtable,array,titlesec}
+\definecolor{Ink}{HTML}{15334A}
+\definecolor{Ocean}{HTML}{006D72}
+\definecolor{Shade}{HTML}{50677A}
+\usepackage[unicode,colorlinks=true,linkcolor=Ocean,filecolor=Ocean,urlcolor=Ocean,bookmarksnumbered=true]{hyperref}
+\usepackage{bookmark,refcount}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\footrulewidth}{0.25pt}
+\fancyhead[R]{\sffamily\small\color{Ocean}Deformalization}
+\fancyfoot[R]{\sffamily\small\bfseries\color{Ink}\thepage}
+\titleformat{\section}{\normalfont\sffamily\bfseries\Large\color{Ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalfont\sffamily\bfseries\large\color{Ink}}{\thesubsection}{.7em}{}
+\titleformat{\paragraph}[runin]{\normalfont\sffamily\bfseries\small\color{Ocean}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+\titlespacing*{\paragraph}{0pt}{4pt}{.55em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000
+\clubpenalty=9000
+\displaywidowpenalty=9000
+\makeatletter
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.35em}{3.55em}}
+\makeatother
+\newfontfamily\ConclusionFont{TeX Gyre Pagella}[RawFeature={fallback=leanfallback}]
+\newcommand{\codesize}{\fontsize{8.25}{10.1}\selectfont}
+\renewcommand{\theFancyVerbLine}{\sffamily\scriptsize\color{Shade}\arabic{FancyVerbLine}}
+\newcommand{\LeanSource}[2]{\href{sources/Challenge.lean}{\texttt{Challenge.lean}}, lines #1--#2 (inclusive).}
+\newcommand{\ReadingPart}[1]{\par\medskip{\sffamily\bfseries\color{Ink}#1}\par\smallskip}
+\newcommand{\PassageHeading}[4]{\par\Needspace{7\baselineskip}\medskip\phantomsection\label{paper:#1}\noindent{\sffamily\bfseries\color{Ink}#2}\hfill{\sffamily\footnotesize\color{Shade}#3}\par\nopagebreak\noindent{\sffamily\small\color{Ink}#4}\par\nopagebreak\smallskip}
+\newcommand{\PaperLabelValue}[2]{\expandafter\def\csname PaperRef@#1\endcsname{#2}}
+\newcommand{\OriginalRef}[1]{\ifcsname PaperRef@#1\endcsname\csname PaperRef@#1\endcsname\else\textbf{[unresolved: \detokenize{#1}]}\fi}
+\newcommand{\OriginalLabel}[1]{\ifmmode\tag{\OriginalRef{#1}}\fi}
+\newcommand{\QuotedCite}[2][]{[\texttt{\detokenize{#2}}]}
+% `align` and `gather` become their starred forms inside a quotation. Saved at the start of the
+% document, after `lineno` has wrapped them: the wrapped `\endalign*` calls `\endalign`, so
+% redefining `align` as `align*` by name would call itself forever.
+\AtBeginDocument{\expandafter\let\expandafter\PaperAlignStar\csname align*\endcsname\let\PaperEndAlign\endalign\expandafter\let\expandafter\PaperGatherStar\csname gather*\endcsname\let\PaperEndGather\endgather}
+% Inside a quotation, references print the paper's own numbers, labelled equations carry the paper's
+% tags, and unlabelled ones carry none.
+\newenvironment{PaperQuotation}{\begingroup\let\ref\OriginalRef\renewcommand{\eqref}[1]{\textup{(\OriginalRef{##1})}}\let\label\OriginalLabel\expandafter\let\csname label@in@display\endcsname\OriginalLabel\let\cite\QuotedCite\renewenvironment{equation}{\csname equation*\endcsname}{\csname endequation*\endcsname}\renewenvironment{align}{\let\endalign\PaperEndAlign\PaperAlignStar}{}\renewenvironment{gather}{\let\endgather\PaperEndGather\PaperGatherStar}{}\color{black!90}{\color{Ocean!55}\hrule}\nopagebreak\medskip}{\par\nopagebreak\medskip{\color{Ocean!55}\hrule}\medskip\endgroup}
+\hypersetup{pdftitle={Weighted means of bounded functions},pdfauthor={An invented example},pdfsubject={Deformalization of the Lean challenge}}
+\fancyhead[L]{\sffamily\small\color{Ink}Weighted means of bounded functions}
+\fancyfoot[L]{\sffamily\footnotesize\color{Shade}22 December 2026}
+\DefineVerbatimEnvironment{LeanCode}{Verbatim}{fontsize=\codesize,breaklines=true,breakanywhere=true,numbers=left,numbersep=7pt,xleftmargin=22pt,frame=single,rulecolor=\color{Ink!22},framesep=5pt}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb{R}}
+\newenvironment{theorem}[1][]{\par\noindent\textbf{Theorem\if\relax\detokenize{#1}\relax\else\ (#1)\fi.}\ \itshape}{\par}
+\newenvironment{definition}[1][]{\par\noindent\textbf{Definition\if\relax\detokenize{#1}\relax\else\ (#1)\fi.}\ }{\par}
+
+\PaperLabelValue{eq:mean}{1}
+\PaperLabelValue{def:weight}{1.1}
+\PaperLabelValue{thm:bounded}{2.1}
+\PaperLabelValue{eq:bound}{2}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\sffamily\color{Ink} Weighted means of bounded functions\par}
+\medskip
+{\large\sffamily\color{Ocean} Deformalization of the Lean challenge\par}
+\medskip
+An invented example\par
+\smallskip
+22 December 2026
+\end{center}
+
+% BEGIN-FRONT
+\section*{Scope and how to read this document}
+This document lets a mathematician who doesn't read Lean check that a formalization states what the paper states. It covers every declaration of the standalone Lean challenge (36 lines): 2 definitions, 1 structure and 1 theorem statement. The proofs are in a separate Lean solution and aren't checked here.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}ll>{\raggedright\arraybackslash}p{.48\linewidth}rr@{}}
+\toprule \textbf{Entry}&\textbf{In the paper}&\textbf{Main result}&\textbf{Page here}&\textbf{Paper page}\\\midrule\endhead
+\hyperref[entry:D04]{\textbf{D04}}&Theorem 2.1&The weighted mean of a bounded function&\pageref{entry:D04}&\href{sources/paper.pdf\#theorem.2.1}{1}\\
+\bottomrule\end{longtable}\end{center}
+
+\subsection*{How to read an entry}
+The entries D01--D04 follow the order of the challenge. Each has three parts: (a) the exact Lean code, with its comment and line numbers; (b) a human reading, which states the same mathematics in the paper's notation; and (c) the paper's own text, set from its source with the paper's own numbers.
+
+The 3 passages of the paper are numbered \textbf{P1}, \textbf{P2}, \ldots\ in the order in which they are first cited. \textbf{Each is printed once, in the first entry that cites it.} Later entries link back to it. After the entries come an \hyperref[passages:index]{index of the passages}, on page \pageref{passages:index}, and the \hyperref[appendix:full-challenge]{complete challenge}, on page \pageref{appendix:full-challenge}. The \href{sources/paper.pdf\#page.1}{full paper} is appended, from page \the\numexpr\getpagerefnumber{guide:last}+1\relax, and keeps its own page numbers.
+
+\subsection*{About this paper and its formalization}
+The paper and its challenge are invented, to show what a deformalization looks like. The paper has a gap, left there on purpose. No part of a real paper is used.
+
+\subsection*{How this document was made}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Pitfall search.} Models look in the challenge for statements that don't say what they appear to say: default values, hypotheses that nothing satisfies, constants that depend on too much. They must rule on every operation that can return a default value. Each claim is then verified. \textit{Done by} Gemini through Antigravity (\texttt{gemini-4-neon-high}), Claude (\texttt{claude-opus-5-5}) and Codex (\texttt{gpt-6.3-astra}), on 22 December 2026. They made 3 claims: 3 true but harmless or already stated.
+\item \textbf{Blind reading.} Models that aren't shown the paper or the comments explain every piece of every declaration. They read the definitions with all their names hidden, and then the theorems with only the theorems' own names hidden. A program checks that the pieces make up the whole code, an idea adapted from B. Naskręcki, \emph{Readback: reading compiled Lean developments back into mathematics}, version 0.11.2, 2026, \url{https://github.com/nasqret/readback}. \textit{Done by} Gemini through Antigravity (\texttt{gemini-4-neon-high}), Claude (\texttt{claude-opus-5-5}) and Codex (\texttt{gpt-6.3-astra}), on 22 December 2026, for 4 declarations, separately.
+\item \textbf{Human readings.} Part (b) of each entry states the declaration in the paper's notation. The readings started from the blind readings. \textit{Drafted by} Claude (claude-opus-5-6).
+\item \textbf{The human readings against the Lean.} Each model, separately, compares every human reading with the Lean code and with its own blind reading. Each claim is settled with the texts, never by a vote. \textit{Done by} Gemini through Antigravity (\texttt{gemini-4-neon-high}), Claude (\texttt{claude-opus-5-5}) and Codex (\texttt{gpt-6.3-astra}), on 22 December 2026, for 4 of 4 declarations. They made no claims.
+\item \textbf{The Lean against the paper.} Each model, separately, compares every declaration with the text of the whole paper. Each claim is settled with the texts, never by a vote. \textit{Done by} Gemini through Antigravity (\texttt{gemini-4-neon-high}), Claude (\texttt{claude-opus-5-5}) and Codex (\texttt{gpt-6.3-astra}), on 22 December 2026, for 4 of 4 declarations. They made 6 claims: 3 confirmed, 2 true but harmless or already stated and 1 confirmed, and corrected in the document. Settled by Claude (claude-opus-5-6).
+\item \textbf{The models' conclusions.} Each model, separately, writes a conclusion on the whole, on the same template, from the challenge, the paper and its own findings in the step before. The conclusions are printed below as the models wrote them. \textit{Done by} Gemini through Antigravity (\texttt{gemini-4-neon-high}), Claude (\texttt{claude-opus-5-5}) and Codex (\texttt{gpt-6.3-astra}), on 22 December 2026. Checked against the texts by Claude (claude-opus-5-6), whose notes, if any, follow each conclusion.
+\item \textbf{Assembly.} A program copies the Lean code and the passages from the source files, numbers and links them, writes this section from the records of the steps above, and checks the result. \textit{Done by} \texttt{deformalize.py}.
+\end{enumerate}
+
+\subsection*{What each model concludes}
+Each model wrote its conclusion without seeing the others'. The words are the model's own, and they can be wrong. Only the links and the typesetting of formulas are added, and the namespace of the Lean names is left out. Agreement between models proves nothing.
+
+\begin{center}\small\begin{tabular}{@{}llll@{}}
+\toprule &\textbf{Gemini}&\textbf{Claude}&\textbf{Codex}\\\midrule
+The formalization&faithful with differences&faithful with differences&faithful with differences\\
+The definitions&faithful&faithful&faithful\\
+The theorems&faithful with differences&faithful with differences&faithful with differences\\
+\bottomrule\end{tabular}\end{center}
+
+\ReadingPart{Gemini (\texttt{gemini-4-neon-high})}
+\begingroup\ConclusionFont
+\textbf{Is the formalization faithful? Faithful with differences.} The formalization captures the definitions of the paper faithfully and formalizes its main estimate, Theorem 2.1, with one important difference: \texttt{average\_\allowbreak{}bounded} (\hyperref[entry:D04]{\textbf{D04}}) adds the extra hypothesis 0 < ε that is absent from the paper. Because the paper allows any real ε, its stated theorem is actually false when weights can be negative, so a nonnegativity assumption is needed to make the result true. However, Lean’s strict condition 0 < ε is stronger than the minimal repair 0 ≤ ε and unnecessarily excludes nonnegative weights that attain or approach zero.
+
+\textbf{The definitions: Faithful.} All three definitions match the paper accurately. \texttt{meanValue} (\hyperref[entry:D01]{\textbf{D01}}) defines the integral over [0, 1], \texttt{Weight} (\hyperref[entry:D02]{\textbf{D02}}) defines a continuous function on ℝ bounded below by an arbitrary real ε with mean 1, and \texttt{Weight.\allowbreak{}average} (\hyperref[entry:D03]{\textbf{D03}}) defines the weighted mean of a function. Lean accepts arbitrary functions in the mean definitions, which does not affect the theorem since continuity is assumed.
+
+\textbf{The theorems: Faithful with differences.} The paper’s sole theorem, Theorem 2.1, is formalized as \texttt{average\_\allowbreak{}bounded} (\hyperref[entry:D04]{\textbf{D04}}), but with the added hypothesis 0 < ε. This makes the Lean statement strictly weaker than the paper’s literal claim. While the paper’s unrestricted claim is false for negative ε, Lean’s strict inequality also excludes the valid ε = 0 case of nonnegative weights with infimum zero.
+
+\begin{itemize}[leftmargin=*,nosep]
+\item \hyperref[entry:D04]{\textbf{D04}}, Theorem 2.1: \emph{weaker}. Matches Theorem 2.1 in its continuity, bound, and conclusion, but adds the hypothesis 0 < ε absent from the paper. That addition repairs the paper’s false negative-weight cases, yet it is stricter than 0 ≤ ε and excludes valid nonnegative weights that reach or approach zero.
+\end{itemize}
+
+\Needspace{4\baselineskip}\textbf{Restrictions, where the Lean covers less.}
+\begin{itemize}[leftmargin=*,nosep]
+\item \hyperref[entry:D04]{\textbf{D04}}: Theorem 2.1 in the paper imposes no sign condition on ε, whereas \texttt{average\_\allowbreak{}bounded} (\hyperref[entry:D04]{\textbf{D04}}) requires 0 < ε. Although some nonnegativity assumption is needed because the paper’s unrestricted statement is false for ε < 0, the strict inequality 0 < ε also excludes the valid ε = 0 case, such as w(x) = 1 + cos(2πx) or any nonnegative weight that vanishes anywhere on ℝ or decays to zero at infinity.
+\end{itemize}
+
+\textbf{Generalizations, where the Lean covers more.} None named.
+
+\textbf{Results of the paper that aren't in the challenge.} None named.
+
+\Needspace{4\baselineskip}\textbf{Other comments.}
+\begin{itemize}[leftmargin=*,nosep]
+\item The paper contains a mathematical error: its definition allows any real ε, so a weight can take negative values, which falsifies Theorem 2.1 and the first inequality in its proof. For example, with ε = -2, w(x) = 1 + 3 cos(2πx), f(x) = cos(2πx), and C = 1, we have w ≥ -2, mean 1, and |f| ≤ 1 on [0, 1], yet the weighted mean is 3/2 > 1.
+\item The paper’s proof actually uses only w(x) ≥ 0 on [0, 1], which is guaranteed by 0 ≤ ε. Relaxing the hypothesis of \texttt{average\_\allowbreak{}bounded} (\hyperref[entry:D04]{\textbf{D04}}) from 0 < ε to 0 ≤ ε (or directly assuming w ≥ 0 on [0, 1]) would recover all valid nonnegative weights, including those attaining or approaching zero.
+\end{itemize}
+
+\Needspace{4\baselineskip}\textbf{To check by hand first.}
+\begin{itemize}[leftmargin=*,nosep]
+\item Decide whether the intended theorem of the paper is for strictly positive weights (0 < ε), all nonnegative weights (0 ≤ ε), or weights nonnegative on [0, 1], since \texttt{average\_\allowbreak{}bounded} (\hyperref[entry:D04]{\textbf{D04}}) currently proves only the first of these.
+\end{itemize}
+
+\endgroup
+
+\ReadingPart{Claude (\texttt{claude-opus-5-5})}
+\begingroup\ConclusionFont
+\textbf{Is the formalization faithful? Faithful with differences.} The definitions of the mean, of a weight and of the weighted mean match the paper exactly, and the theorem has the paper’s hypotheses and conclusion, with one more hypothesis, 0 < ε. With that hypothesis the Lean theorem is weaker than the paper’s Theorem 2.1 as written. But the paper’s statement, which allows any real ε, is false for ε < 0, and the hypothesis turns it into a correct statement. The cost is that the true case ε = 0, where w ≥ 0, is no longer covered.
+
+\textbf{The definitions: Faithful.} \texttt{meanValue} (\hyperref[entry:D01]{\textbf{D01}}) is the integral of f over [0,1], as in eq:mean. \texttt{Weight} (\hyperref[entry:D02]{\textbf{D02}}) has exactly the paper’s three conditions: w continuous on ℝ, w ≥ ε everywhere, m(w) = 1, for any real ε. \texttt{Weight.\allowbreak{}average} (\hyperref[entry:D03]{\textbf{D03}}) is m(wf). The Lean also gives a value of the mean for functions that are not continuous, but no theorem uses it.
+
+\textbf{The theorems: Faithful with differences.} There is one theorem, Theorem 2.1. It is weaker than the paper’s statement because of the added hypothesis 0 < ε, and that hypothesis is what makes it true.
+
+\begin{itemize}[leftmargin=*,nosep]
+\item \hyperref[entry:D04]{\textbf{D04}}, Theorem 2.1: \emph{weaker}. This is Theorem 2.1 with the extra hypothesis 0 < ε, so the paper’s statement implies the Lean one but not the other way round. The paper’s version is false for ε < 0. The Lean version is correct, but it leaves out ε = 0, a case that is also true.
+\end{itemize}
+
+\Needspace{4\baselineskip}\textbf{Restrictions, where the Lean covers less.}
+\begin{itemize}[leftmargin=*,nosep]
+\item \hyperref[entry:D04]{\textbf{D04}}: The paper’s Theorem 2.1 lets ε be any real number, and the Lean assumes ε > 0. This repairs a false statement, but it asks for more than the proof needs: ε ≥ 0, that is w ≥ 0, is enough. So weights that touch zero are not covered.
+\end{itemize}
+
+\textbf{Generalizations, where the Lean covers more.} None named.
+
+\textbf{Results of the paper that aren't in the challenge.} None named.
+
+\Needspace{4\baselineskip}\textbf{Other comments.}
+\begin{itemize}[leftmargin=*,nosep]
+\item The paper’s Theorem 2.1 is false as stated, because Definition 2.1 allows any real ε. Take w(x) = 6x − 2 on [0,1], constant outside it. It is continuous, w ≥ −2 and m(w) = 1, and ∫\textsubscript{0}\textsuperscript{1} |w| = 5/3. A continuous f with |f| ≤ 1 that is close to the sign of w gives m\textsubscript{w}(f) close to 5/3, which is more than 1. The step that fails is |m(wf)| ≤ ∫ w|f|, which needs w ≥ 0.
+\end{itemize}
+
+\Needspace{4\baselineskip}\textbf{To check by hand first.}
+\begin{itemize}[leftmargin=*,nosep]
+\item Decide whether the paper meant ε ≥ 0 or ε > 0. If it meant ε ≥ 0, the Lean hypothesis 0 < ε is stricter than the intended theorem, and it could be relaxed to 0 ≤ ε.
+\item Check the counterexample for ε < 0: w(x) = 6x − 2 on [0,1] has mean 1 and ∫\textsubscript{0}\textsuperscript{1} |w| = 5/3, which is more than 1.
+\end{itemize}
+
+\textbf{Note by Claude (claude-opus-5-6).} The paper’s definition of a weight is Definition 1.1, not 2.1.
+
+\endgroup
+
+\ReadingPart{Codex (\texttt{gpt-6.3-astra})}
+\begingroup\ConclusionFont
+\textbf{Is the formalization faithful? Faithful with differences.} The definitions agree on the paper’s domain, and Lean proves the stated estimate with one important additional hypothesis, ε > 0. This repairs a genuine error in the paper. Its definition allows sign-changing weights, for which the estimate can fail. The formal theorem is therefore a correct but narrower version of Theorem 2.1.
+
+\textbf{The definitions: Faithful.} The mean, the weight conditions and the weighted mean agree with the paper. In particular, both definitions of a weight allow arbitrary real ε. Lean defines both means for arbitrary real-valued functions, but the theorem retains the paper’s continuity hypothesis.
+
+\textbf{The theorems: Faithful with differences.} The sole theorem has the same conclusion as Theorem 2.1, with a stricter hypothesis on the weight.
+
+\begin{itemize}[leftmargin=*,nosep]
+\item \hyperref[entry:D04]{\textbf{D04}}, Theorem 2.1: \emph{weaker}. Lean requires ε > 0, whereas Theorem 2.1 allows any real ε. All other hypotheses and the conclusion agree.
+\end{itemize}
+
+\Needspace{4\baselineskip}\textbf{Restrictions, where the Lean covers less.}
+\begin{itemize}[leftmargin=*,nosep]
+\item \hyperref[entry:D04]{\textbf{D04}}: The weight must have a strictly positive global lower bound. This excludes sign-changing weights and also excludes weights that vanish, even though nonnegativity on [0,1] suffices for the estimate.
+\end{itemize}
+
+\textbf{Generalizations, where the Lean covers more.} None named.
+
+\textbf{Results of the paper that aren't in the challenge.} None named.
+
+\Needspace{4\baselineskip}\textbf{Other comments.}
+\begin{itemize}[leftmargin=*,nosep]
+\item The first inequality in the paper’s proof implicitly assumes that w is nonnegative. Take ε = −2, w(x) = 1 + 3 cos(2πx), f(x) = cos(2πx) and C = 1. Then w ≥ −2 globally and m(w) = 1, but the weighted mean is 3/2. This disproves Theorem 2.1 as printed.
+\end{itemize}
+
+\Needspace{4\baselineskip}\textbf{To check by hand first.}
+\begin{itemize}[leftmargin=*,nosep]
+\item Check the unrestricted choice of ε in the paper’s definition against the positivity hypothesis in \texttt{average\_\allowbreak{}bounded} (\hyperref[entry:D04]{\textbf{D04}}). The cosine example shows why this changes the validity of the theorem.
+\end{itemize}
+
+\endgroup
+
+\subsection*{The main results, as each model compared them with the paper}
+\emph{Stronger} means that the Lean implies the paper's statement, and not conversely.
+
+\begin{center}\small\begin{tabular}{@{}lllll@{}}
+\toprule \textbf{Entry}&\textbf{In the paper}&\textbf{Gemini}&\textbf{Claude}&\textbf{Codex}\\\midrule
+\hyperref[entry:D04]{\textbf{D04}}&Theorem 2.1&weaker&weaker&weaker\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{What the pitfall search found}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item The paper's theorem also assumes that f is continuous on ℝ. (\hyperref[entry:D04]{\textbf{D04}}, 1 claim; true but harmless or already stated.)
+\item The comment is loose, and the statement is right: it has the hypothesis 0 < ε. The paper's theorem doesn't have it (see the comparisons). (\hyperref[entry:D04]{\textbf{D04}}, 1 claim; true but harmless or already stated.)
+\item For ε > 1 there is no weight, and the theorem says nothing, as in the paper. For ε ≤ 1 the constant function 1 is a weight. (\hyperref[entry:D02]{\textbf{D02}} and \hyperref[entry:D04]{\textbf{D04}}, 1 claim; true but harmless or already stated.)
+\end{itemize}
+
+\subsection*{What the comparisons found}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item The paper's Theorem 2.1 is false as stated: for ε < 0 a weight can be negative. With w(x) = 12x − 5 on [0,1], extended by constants, f(x) = 2x − 1 and C = 1, the mean of w is 1 and the weighted mean of f is 2. The paper needs a hypothesis: ε > 0, as in the Lean, or only ε ≥ 0. (\hyperref[entry:D04]{\textbf{D04}}, 3 claims; confirmed.)
+\item The note now says that the two weighted means agree for continuous f. (\hyperref[entry:D03]{\textbf{D03}}, 1 claim; confirmed, and corrected in the document.)
+\end{itemize}
+
+The other 2 claims that are true but harmless or already stated concern definitions only.
+
+\subsection*{What was checked, and what was not}
+\textbf{Checked by program.} Every declaration has an entry. The Lean code and the passages are identical, byte for byte, to the frozen source files, whose fingerprints are below. Line numbers, links and the paper's own numbers are right. Each passage is printed once, where it is first cited. Each theorem of the challenge has exactly one \texttt{sorry}, the place of its proof, and nothing else has any.
+
+\textbf{Not checked by program.} That a human reading is right, that the right passage was chosen, and that the challenge says what the paper says. The models' work makes an error less likely, and proves nothing. This document doesn't run Lean. \textbf{The judgement is the reader's.}
+
+% END-FRONT
+
+\subsection*{Conventions that matter for a human check}
+In Lean an integral is $0$ when the integrand is not integrable. A weight is continuous, and so is $f$ in the theorem, so no integral in the theorem is of this kind.
+
+\subsection*{Frozen source fingerprints (SHA-256)}
+\noindent\path{sources/Challenge.lean}\\{\scriptsize\texttt{1f5acca3e3e305e174e7fe740d1d858c9d809297b3bc3d3dbeec365ee52b5d2c}}\par
+\noindent\path{sources/paper.tex}\\{\scriptsize\texttt{08da60e102a7b5f77af8c3e2a9de15754577e8b98902f5ed684ecbf490efe9a0}}\par
+\noindent\path{sources/paper-labels.aux}\\{\scriptsize\texttt{6b337f15c913b3309b0c7ff168da9d15e6faa7856ee2cddb9639e4cfd58952f4}}\par
+\noindent\path{sources/paper.pdf}\\{\scriptsize\texttt{11ad35e27ff7a2ec7bc6173244aa1f94e744c98f78736ced8faf80d7f4af9642}}\par
+\clearpage{\fontsize{8.45}{9.05}\selectfont\setlength{\parskip}{0pt}\tableofcontents}\clearpage
+\Needspace{26\baselineskip}
+\section{Weights}
+\Needspace{10\baselineskip}
+% ENTRY D01
+\subsection{D01: The mean over the unit interval}
+\label{entry:D01}
+\noindent\textbf{Declaration:} {\small\path{WeightedMean.meanValue}}\par
+\paragraph{(a) Exact Lean code.} \LeanSource{14}{15}
+% BEGIN-LEAN D01
+\begin{LeanCode}[firstnumber=14]
+/-- The mean of a function over `[0, 1]` (`eq:mean`). -/
+noncomputable def meanValue (f : ℝ → ℝ) : ℝ := ∫ x in (0 : ℝ)..1, f x
+\end{LeanCode}
+% END-LEAN D01
+\paragraph{(b) Human reading.}
+% BEGIN-READING D01
+For any function $f\colon\R\to\R$, the number $m(f)=\int_0^1 f(x)\,dx$, with Lebesgue measure. No regularity is asked of $f$. If $f$ is not integrable on $[0,1]$, Lean gives $m(f)=0$.
+% END-READING D01
+\paragraph{(c) Verbatim paper text.} The paper's $m(f)$, which it defines only for continuous $f$. For those the two agree.
+% PASSAGE P1 mean
+\PassageHeading{mean}{P1\quad (1)}{\href{sources/paper.tex}{\texttt{paper.tex}}, lines 15--18, paper page \href{sources/paper.pdf\#equation.1.1}{1}}{The mean}
+\begin{PaperQuotation}
+% BEGIN-PAPER mean
+We consider means over the unit interval. For a continuous function $f$ on $\R$, let
+\begin{equation}\label{eq:mean}
+  m(f)=\int_0^1 f(x)\,dx .
+\end{equation}
+% END-PAPER mean
+\end{PaperQuotation}
+% END-ENTRY D01
+
+\Needspace{14\baselineskip}
+% ENTRY D02
+\subsection{D02: Weights}
+\label{entry:D02}
+\noindent\textbf{Declaration:} {\small\path{WeightedMean.Weight}}\par
+\paragraph{(a) Exact Lean code.} \LeanSource{17}{22}
+% BEGIN-LEAN D02
+\begin{LeanCode}[firstnumber=17]
+/-- A weight: a continuous function, bounded below by `ε`, of mean one (`def:weight`). -/
+structure Weight (ε : ℝ) where
+  fn : ℝ → ℝ
+  cont : Continuous fn
+  lower : ∀ x, ε ≤ fn x
+  mean_one : meanValue fn = 1
+\end{LeanCode}
+% END-LEAN D02
+\paragraph{(b) Human reading.}
+% BEGIN-READING D02
+Let $\varepsilon$ be any real number. A weight is a function $w\colon\R\to\R$ such that (1) $w$ is continuous on $\R$; (2) $w(x)\ge\varepsilon$ for every $x\in\R$, not only in $[0,1]$; (3) $m(w)=1$. The sign of $\varepsilon$ is free, so a weight may take negative values when $\varepsilon<0$. If $\varepsilon>1$ there is no weight.
+% END-READING D02
+\paragraph{(c) Verbatim paper text.} The paper's definition of a weight, with the same freedom in the sign of $\varepsilon$.
+% PASSAGE P2 weight
+\PassageHeading{weight}{P2\quad Definition 1.1}{\href{sources/paper.tex}{\texttt{paper.tex}}, lines 20--23, paper page \href{sources/paper.pdf\#theorem.1.1}{1}}{Weights}
+\begin{PaperQuotation}
+% BEGIN-PAPER weight
+\begin{definition}\label{def:weight}
+Let $\varepsilon\in\R$. A \emph{weight} is a continuous function $w\colon\R\to\R$ such that
+$w\ge\varepsilon$ and $m(w)=1$. The \emph{weighted mean} of $f$ is $m_w(f)=m(wf)$.
+\end{definition}
+% END-PAPER weight
+\end{PaperQuotation}
+% END-ENTRY D02
+
+\Needspace{11\baselineskip}
+% ENTRY D03
+\subsection{D03: The weighted mean}
+\label{entry:D03}
+\noindent\textbf{Declaration:} {\small\path{WeightedMean.Weight.average}}\par
+\paragraph{(a) Exact Lean code.} \LeanSource{24}{26}
+% BEGIN-LEAN D03
+\begin{LeanCode}[firstnumber=24]
+/-- The weighted mean of a function (`def:weight`). -/
+noncomputable def Weight.average {ε : ℝ} (w : Weight ε) (f : ℝ → ℝ) : ℝ :=
+  meanValue (fun x ↦ w.fn x * f x)
+\end{LeanCode}
+% END-LEAN D03
+\paragraph{(b) Human reading.}
+% BEGIN-READING D03
+For a weight $w$, with any $\varepsilon$, and any function $f\colon\R\to\R$, the number $m_w(f)=m(wf)=\int_0^1 w(x)f(x)\,dx$. If $wf$ is not integrable on $[0,1]$, Lean gives $m_w(f)=0$.
+% END-READING D03
+\paragraph{(c) Verbatim paper text.} The paper's $m_w(f)$. The two agree for continuous $f$, for which the paper defines $m$. Quoted earlier: \hyperref[paper:weight]{\textbf{P2}} (page \pageref{paper:weight}).
+% END-ENTRY D03
+
+\Needspace{26\baselineskip}
+\section{The estimate}
+\Needspace{13\baselineskip}
+% ENTRY D04
+\subsection{D04: The weighted mean of a bounded function}
+\label{entry:D04}
+\noindent\textbf{Declaration:} {\small\path{WeightedMean.average_bounded}}\par
+\paragraph{(a) Exact Lean code.} \LeanSource{30}{34}
+% BEGIN-LEAN D04
+\begin{LeanCode}[firstnumber=30]
+/-- **Theorem 2.1** (`thm:bounded`). A weighted mean of a bounded function has the same bound. -/
+theorem average_bounded {ε : ℝ} (hε : 0 < ε) (w : Weight ε) (f : ℝ → ℝ) (C : ℝ)
+    (hf : Continuous f) (hC : ∀ x ∈ Icc (0 : ℝ) 1, |f x| ≤ C) :
+    |w.average f| ≤ C := by
+  sorry
+\end{LeanCode}
+% END-LEAN D04
+\paragraph{(b) Human reading.}
+% BEGIN-READING D04
+Let $\varepsilon>0$, let $w$ be a weight for $\varepsilon$, let $f\colon\R\to\R$ be continuous on $\R$, and let $C\in\R$ be such that $|f(x)|\le C$ for every $x\in[0,1]$. Then $|m_w(f)|\le C$. Both $w$ and $f$ are continuous, so the integral is a true one. The hypothesis $\varepsilon>0$ makes $w$ positive. For the estimate, $\varepsilon\ge0$ would be enough, and the Lean leaves out the case $\varepsilon=0$.
+% END-READING D04
+\paragraph{(c) Verbatim paper text.} The paper's theorem, with one more hypothesis, $\varepsilon>0$. The paper allows any $\varepsilon\in\R$, and then the estimate can fail.
+% PASSAGE P3 bounded
+\PassageHeading{bounded}{P3\quad Theorem 2.1}{\href{sources/paper.tex}{\texttt{paper.tex}}, lines 27--32, paper page \href{sources/paper.pdf\#theorem.2.1}{1}}{The estimate}
+\begin{PaperQuotation}
+% BEGIN-PAPER bounded
+\begin{theorem}\label{thm:bounded}
+Let $w$ be a weight, and let $f\colon\R\to\R$ be continuous with $|f|\le C$ on $[0,1]$. Then
+\begin{equation}\label{eq:bound}
+  |m_w(f)|\le C .
+\end{equation}
+\end{theorem}
+% END-PAPER bounded
+\end{PaperQuotation}
+% END-ENTRY D04
+
+\clearpage\section{Index of the passages}
+\label{passages:index}
+Each passage is printed in full in the first entry of the last column.
+
+{\small\begin{longtable}{@{}ll>{\raggedright\arraybackslash}p{.33\linewidth}rr>{\raggedright\arraybackslash}p{.17\linewidth}@{}}
+\toprule &\textbf{In the paper}&\textbf{Passage}&\textbf{Paper page}&\textbf{Page here}&\textbf{Entries}\\\midrule\endhead
+\hyperref[paper:mean]{\textbf{P1}}&(1)&The mean&\href{sources/paper.pdf\#equation.1.1}{1}&\pageref{paper:mean}&\hyperref[entry:D01]{\textbf{D01}}\\
+\hyperref[paper:weight]{\textbf{P2}}&Definition 1.1&Weights&\href{sources/paper.pdf\#theorem.1.1}{1}&\pageref{paper:weight}&\hyperref[entry:D02]{\textbf{D02}} and \hyperref[entry:D03]{\textbf{D03}}\\
+\hyperref[paper:bounded]{\textbf{P3}}&Theorem 2.1&The estimate&\href{sources/paper.pdf\#theorem.2.1}{1}&\pageref{paper:bounded}&\hyperref[entry:D04]{\textbf{D04}}\\
+\bottomrule\end{longtable}}
+
+\clearpage\section{Complete standalone Lean challenge}
+\label{appendix:full-challenge}
+This is the complete frozen challenge, including its imports, options, namespaces, comments, definitions and theorem statements. Each \texttt{sorry} marks the place of a proof, which the solution has (1 in all). Line numbers are those of the original file.
+
+\noindent\textbf{Source:} \LeanSource{1}{36}
+
+% BEGIN-CHALLENGE full-challenge
+\begin{LeanCode}[firstnumber=1]
+/-
+The challenge of an invented paper, "Weighted means of bounded functions".
+-/
+import Mathlib
+
+/-! # Weighted means of bounded functions -/
+
+namespace WeightedMean
+
+open Set
+
+/-! ## Weights -/
+
+/-- The mean of a function over `[0, 1]` (`eq:mean`). -/
+noncomputable def meanValue (f : ℝ → ℝ) : ℝ := ∫ x in (0 : ℝ)..1, f x
+
+/-- A weight: a continuous function, bounded below by `ε`, of mean one (`def:weight`). -/
+structure Weight (ε : ℝ) where
+  fn : ℝ → ℝ
+  cont : Continuous fn
+  lower : ∀ x, ε ≤ fn x
+  mean_one : meanValue fn = 1
+
+/-- The weighted mean of a function (`def:weight`). -/
+noncomputable def Weight.average {ε : ℝ} (w : Weight ε) (f : ℝ → ℝ) : ℝ :=
+  meanValue (fun x ↦ w.fn x * f x)
+
+/-! ## The estimate -/
+
+/-- **Theorem 2.1** (`thm:bounded`). A weighted mean of a bounded function has the same bound. -/
+theorem average_bounded {ε : ℝ} (hε : 0 < ε) (w : Weight ε) (f : ℝ → ℝ) (C : ℝ)
+    (hf : Continuous f) (hC : ∀ x ∈ Icc (0 : ℝ) 1, |f x| ≤ C) :
+    |w.average f| ≤ C := by
+  sorry
+
+end WeightedMean
+\end{LeanCode}
+% END-CHALLENGE full-challenge
+\label{guide:last}
+
+\end{document}

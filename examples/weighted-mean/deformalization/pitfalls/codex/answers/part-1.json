@@ -1,0 +1,116 @@
+{
+ "items": [
+  {
+   "id": "WeightedMean.meanValue",
+   "marks": [
+    {
+     "mark": "D01.1",
+     "verdict": "safe",
+     "why": "Weight.cont ensures interval integrability of the weight in mean_one. In average_bounded, w.cont and hf ensure continuity and hence interval integrability of the product on [0,1]."
+    }
+   ],
+   "checks": [],
+   "findings": []
+  },
+  {
+   "id": "WeightedMean.Weight",
+   "marks": [],
+   "checks": [],
+   "findings": []
+  },
+  {
+   "id": "WeightedMean.Weight.average",
+   "marks": [],
+   "checks": [],
+   "findings": []
+  },
+  {
+   "id": "WeightedMean.average_bounded",
+   "marks": [],
+   "checks": [
+    {
+     "kind": "default",
+     "verdict": "safe",
+     "why": "Both integrands are continuous by w.cont and hf, so neither integral uses the nonintegrability default."
+    },
+    {
+     "kind": "vacuous",
+     "verdict": "safe",
+     "why": "The constant weight 1 with ε = 1 satisfies every weight requirement. Taking f = 0 and C = 0 satisfies the remaining hypotheses."
+    },
+    {
+     "kind": "trivial",
+     "verdict": "safe",
+     "why": "C is universally quantified and the conclusion uses precisely the bound supplied by hC."
+    },
+    {
+     "kind": "quantifiers",
+     "verdict": "safe",
+     "why": "The estimate applies to every admissible weight, function and supplied bound. No witness can be selected to weaken the estimate."
+    },
+    {
+     "kind": "degenerate",
+     "verdict": "safe",
+     "why": "The interval has length one, and mean_one excludes a zero weight. The case C = 0 expresses a meaningful bound."
+    },
+    {
+     "kind": "arithmetic",
+     "verdict": "safe",
+     "why": "All numerical operations use real numbers, and the interval has length one, so no normalization factor is missing."
+    },
+    {
+     "kind": "precedence",
+     "verdict": "safe",
+     "why": "The integral includes the entire product through meanValue, and the absolute value in the conclusion encloses the weighted average."
+    },
+    {
+     "kind": "types",
+     "verdict": "safe",
+     "why": "The functions are real-valued, absolute value is the usual real absolute value, and the interval integral uses the usual volume measure."
+    },
+    {
+     "kind": "domain",
+     "verdict": "safe",
+     "why": "The bound holds throughout Icc 0 1, covering the integration interval. Endpoint conventions do not affect these integrals."
+    },
+    {
+     "kind": "assumed",
+     "verdict": "problem",
+     "why": "The theorem requires global continuity of f, an additional regularity hypothesis absent from the description of a bounded function."
+    },
+    {
+     "kind": "names",
+     "verdict": "safe",
+     "why": "The namespace, open Set and structure projections introduce no misleading name resolution."
+    },
+    {
+     "kind": "comment",
+     "verdict": "problem",
+     "why": "The description omits both the continuity requirement and the positive lower bound on the weight. The definition of Weight alone permits signed weights."
+    }
+   ],
+   "findings": [
+    {
+     "kind": "assumed",
+     "lean": "(hf : Continuous f)",
+     "severity": "reading",
+     "problem": "The description mentions boundedness alone, but hf requires continuity on all of ℝ, including outside the integration interval.",
+     "example": "Take ε = 1, w.fn constantly 1, C = 1 and f equal to 0 for x ≤ 1 and 1 for x > 1. The function satisfies hC and is constant on the integration interval, but fails hf.",
+     "theorems": [
+      "WeightedMean.average_bounded"
+     ]
+    },
+    {
+     "kind": "comment",
+     "lean": "/-- **Theorem 2.1** (`thm:bounded`). A weighted mean of a bounded function has the same bound. -/",
+     "severity": "reading",
+     "problem": "The comment omits the condition hε that makes the weight positive. Weight ε itself allows signed functions, for which the advertised estimate can fail.",
+     "example": "Take ε = -3, w.fn x = 1 + 4 cos(2πx), f x = cos(2πx) and C = 1. The weight is continuous, has mean one and satisfies its lower bound, but the weighted average is 2. The hypothesis hε excludes this example.",
+     "theorems": [
+      "WeightedMean.average_bounded"
+     ]
+    }
+   ]
+  }
+ ]
+}

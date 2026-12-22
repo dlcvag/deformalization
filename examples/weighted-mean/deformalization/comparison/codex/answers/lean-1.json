@@ -1,0 +1,28 @@
+{
+ "items": [
+  {
+   "id": "WeightedMean.meanValue",
+   "verdict": "agrees",
+   "why": "The definition accepts every real-valued function on ℝ and uses the stated Lebesgue integral with the correct default. Including the endpoint 0 changes neither integrability nor the integral, since a singleton has measure zero.",
+   "claims": []
+  },
+  {
+   "id": "WeightedMean.Weight",
+   "verdict": "agrees",
+   "why": "The reading captures global continuity, the global lower bound, and normalization, with no sign restriction on ε. The additional observations about possible negative values and nonexistence for ε > 1 are correct.",
+   "claims": []
+  },
+  {
+   "id": "WeightedMean.Weight.average",
+   "verdict": "agrees",
+   "why": "The definition applies meanValue to the pointwise product of the weight and an arbitrary function, with no additional restriction on ε or f. The stated nonintegrability convention is correct.",
+   "claims": []
+  },
+  {
+   "id": "WeightedMean.average_bounded",
+   "verdict": "agrees",
+   "why": "The reading preserves strict positivity of ε, global continuity of f, the bound on the closed interval [0,1], and the same constant C in the conclusion. The observations about integrability and positivity follow from the hypotheses.",
+   "claims": []
+  }
+ ]
+}

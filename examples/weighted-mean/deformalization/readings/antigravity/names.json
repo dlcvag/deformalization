@@ -1,0 +1,10 @@
+{
+ "D04": "average_bounded",
+ "D03": "Weight.average",
+ "D01": "meanValue",
+ "D02": "Weight",
+ "D02_1": "fn",
+ "D02_2": "cont",
+ "D02_3": "lower",
+ "D02_4": "mean_one"
+}

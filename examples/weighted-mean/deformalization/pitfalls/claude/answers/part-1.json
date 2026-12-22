@@ -1,0 +1,106 @@
+{
+ "items": [
+  {
+   "id": "WeightedMean.meanValue",
+   "marks": [
+    {
+     "mark": "D01.1",
+     "verdict": "safe",
+     "why": "In the theorem it is applied to `w.fn` (continuous by `Weight.cont`), in `mean_one`, and to `w.fn * f` with `hf : Continuous f`. A continuous function is interval integrable on [0,1], so the integral is never the default 0. The interval has length 1, so the integral really is the mean."
+    }
+   ],
+   "checks": [],
+   "findings": []
+  },
+  {
+   "id": "WeightedMean.Weight",
+   "marks": [],
+   "checks": [],
+   "findings": [
+    {
+     "kind": "vacuous",
+     "lean": "lower : ∀ x, ε ≤ fn x",
+     "severity": "minor",
+     "problem": "If ε > 1 no weight exists, because the mean would be at least ε > 1. For ε ≤ 1 the constant 1 is a weight, so the structure is inhabited exactly when ε ≤ 1.",
+     "example": "ε = 2: `Weight 2` is empty; ε = 1/2: `fn = fun _ ↦ 1` is a weight.",
+     "theorems": [
+      "WeightedMean.average_bounded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "WeightedMean.Weight.average",
+   "marks": [],
+   "checks": [],
+   "findings": []
+  },
+  {
+   "id": "WeightedMean.average_bounded",
+   "marks": [],
+   "checks": [
+    {
+     "kind": "default",
+     "verdict": "safe",
+     "why": "`w.fn * f` is continuous (from `w.cont` and `hf`), so the interval integral is the true one. `mean_one` is also a true integral."
+    },
+    {
+     "kind": "vacuous",
+     "verdict": "safe",
+     "why": "For 0 < ε ≤ 1 the constant weight 1 exists, and `hC` is satisfiable, for example by f = 0 and C = 0. For ε > 1 the statement says nothing, but that is only part of the range of ε."
+    },
+    {
+     "kind": "trivial",
+     "verdict": "safe",
+     "why": "C is given before the conclusion and is bounded by `hC`. The conclusion is a real inequality and does not rest on a default value."
+    },
+    {
+     "kind": "quantifiers",
+     "verdict": "safe",
+     "why": "The bound C is universally quantified together with f and must hold for every x in [0,1]. The conclusion uses that same C."
+    },
+    {
+     "kind": "degenerate",
+     "verdict": "safe",
+     "why": "The interval [0,1] is not degenerate. Weights exist exactly when ε ≤ 1, which is a natural restriction."
+    },
+    {
+     "kind": "arithmetic",
+     "verdict": "safe",
+     "why": "Everything is real-valued, so there is no natural-number subtraction or rounding division."
+    },
+    {
+     "kind": "precedence",
+     "verdict": "safe",
+     "why": "`∫ x in (0:ℝ)..1, f x` and `w.fn x * f x` group as intended, and `|w.average f|` is the absolute value of the whole average."
+    },
+    {
+     "kind": "types",
+     "verdict": "safe",
+     "why": "The functions are ℝ → ℝ with the usual absolute value and Lebesgue measure."
+    },
+    {
+     "kind": "domain",
+     "verdict": "safe",
+     "why": "The bound `hC` is on Icc 0 1, which is exactly the domain of the integral; values outside it do not matter. `lower` is required everywhere, which is stronger than needed but harmless."
+    },
+    {
+     "kind": "assumed",
+     "verdict": "safe",
+     "why": "`hε` gives w ≥ 0, which the estimate needs; without it a weight could be negative and the bound would fail. `hf` gives integrability. No hypothesis contains the conclusion."
+    },
+    {
+     "kind": "names",
+     "verdict": "safe",
+     "why": "`meanValue`, `Weight` and `average` live in the namespace `WeightedMean` and hide nothing from Mathlib that is used here."
+    },
+    {
+     "kind": "comment",
+     "verdict": "safe",
+     "why": "The theorem says a weighted mean of a function bounded by C on [0,1] is bounded by C, as the docstring says. The docstring does not mention that f must be continuous."
+    }
+   ],
+   "findings": []
+  }
+ ]
+}

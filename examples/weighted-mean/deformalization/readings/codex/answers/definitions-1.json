@@ -1,0 +1,70 @@
+{
+ "items": [
+  {
+   "id": "D01",
+   "parts": [
+    {
+     "lean": "noncomputable def D01 (f : ℝ → ℝ) : ℝ :=",
+     "says": "Defines a real number D01 for any function $f\\colon\\mathbb R\\to\\mathbb R$."
+    },
+    {
+     "lean": "∫ x in (0 : ℝ)..1, f x",
+     "says": "The interval integral of $f$ from $0$ to $1$, with respect to Lebesgue measure."
+    }
+   ],
+   "reading": "For any function $f\\colon\\mathbb R\\to\\mathbb R$, define $\\mathrm{D01}(f)=\\int_0^1 f(x)\\,dx$. The function is given on the whole real line, although the integral uses only its values on $(0,1]$. No integrability assumption is imposed.",
+   "defaults": [
+    "If $f$ is not integrable on $(0,1]$, the integral and hence D01 are defined to be $0$."
+   ],
+   "doubts": []
+  },
+  {
+   "id": "D02",
+   "parts": [
+    {
+     "lean": "structure D02 (ε : ℝ) where",
+     "says": "Defines a structure D02 depending on a real parameter $\\varepsilon$."
+    },
+    {
+     "lean": "D02_1 : ℝ → ℝ",
+     "says": "Its first field is a function $w\\colon\\mathbb R\\to\\mathbb R$."
+    },
+    {
+     "lean": "D02_2 : Continuous D02_1",
+     "says": "The function $w$ is continuous on the whole real line."
+    },
+    {
+     "lean": "D02_3 : ∀ x, ε ≤ D02_1 x",
+     "says": "For every $x\\in\\mathbb R$, one has $\\varepsilon\\leq w(x)$."
+    },
+    {
+     "lean": "D02_4 : D01 D02_1 = 1",
+     "says": "The integral of $w$ from $0$ to $1$ equals $1$."
+    }
+   ],
+   "reading": "For a given real number $\\varepsilon$, an element of $\\mathrm{D02}(\\varepsilon)$ consists of a function $w\\colon\\mathbb R\\to\\mathbb R$ together with the requirements that $w$ is continuous on all of $\\mathbb R$, that $w(x)\\geq\\varepsilon$ for every $x\\in\\mathbb R$, and that $\\int_0^1 w(x)\\,dx=1$. The parameter $\\varepsilon$ is not assumed to be positive.",
+   "defaults": [
+    "D01 would give $0$ for a function that is not integrable on $(0,1]$. The continuity requirement ensures integrability here, so this default cannot occur."
+   ],
+   "doubts": []
+  },
+  {
+   "id": "D03",
+   "parts": [
+    {
+     "lean": "noncomputable def D03 {ε : ℝ} (w : D02 ε) (f : ℝ → ℝ) : ℝ :=",
+     "says": "For an implicit real parameter $\\varepsilon$, an element $w$ of $\\mathrm{D02}(\\varepsilon)$ and a function $f\\colon\\mathbb R\\to\\mathbb R$, defines a real number."
+    },
+    {
+     "lean": "D01 (fun x ↦ w.D02_1 x * f x)",
+     "says": "Applies D01 to the function that multiplies the underlying function of $w$ by $f$ pointwise."
+    }
+   ],
+   "reading": "For any real number $\\varepsilon$, any $w\\in\\mathrm{D02}(\\varepsilon)$ and any function $f\\colon\\mathbb R\\to\\mathbb R$, write $W$ for the underlying function of $w$. Thus $W\\colon\\mathbb R\\to\\mathbb R$ is continuous on the whole real line, satisfies $W(x)\\geq\\varepsilon$ for every real $x$, and satisfies $\\int_0^1 W(x)\\,dx=1$. Define $\\mathrm{D03}(w,f)=\\int_0^1 W(x)f(x)\\,dx$. Both functions are given on the whole real line, although this integral uses only their values on $(0,1]$. No regularity or integrability assumption is imposed on $f$.",
+   "defaults": [
+    "If the product $x\\mapsto W(x)f(x)$ is not integrable on $(0,1]$, D01 makes D03 equal to $0$."
+   ],
+   "doubts": []
+  }
+ ]
+}

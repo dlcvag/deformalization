@@ -1,0 +1,38 @@
+% An invented paper, written for this example.
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb{R}}
+\title{Weighted means of bounded functions}
+\author{An invented example}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Weights}
+We consider means over the unit interval. For a continuous function $f$ on $\R$, let
+\begin{equation}\label{eq:mean}
+  m(f)=\int_0^1 f(x)\,dx .
+\end{equation}
+
+\begin{definition}\label{def:weight}
+Let $\varepsilon\in\R$. A \emph{weight} is a continuous function $w\colon\R\to\R$ such that
+$w\ge\varepsilon$ and $m(w)=1$. The \emph{weighted mean} of $f$ is $m_w(f)=m(wf)$.
+\end{definition}
+
+\section{The estimate}
+
+\begin{theorem}\label{thm:bounded}
+Let $w$ be a weight, and let $f\colon\R\to\R$ be continuous with $|f|\le C$ on $[0,1]$. Then
+\begin{equation}\label{eq:bound}
+  |m_w(f)|\le C .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:mean}, $|m_w(f)|\le\int_0^1 w|f|\,dx\le C\,m(w)=C$.
+\end{proof}
+
+\end{document}

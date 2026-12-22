@@ -1,0 +1,28 @@
+{
+ "items": [
+  {
+   "id": "WeightedMean.meanValue",
+   "verdict": "agrees",
+   "why": "The reading gives m(f)=∫₀¹ f with Lebesgue measure, puts no hypothesis on f and gives the value 0 for non-integrable f, which is exactly the code.",
+   "claims": []
+  },
+  {
+   "id": "WeightedMean.Weight",
+   "verdict": "agrees",
+   "why": "The reading lists the three fields correctly: continuity on ℝ, w ≥ ε on all of ℝ, and meanValue w = 1. Its remarks about the sign of ε and about the empty case ε > 1 are correct.",
+   "claims": []
+  },
+  {
+   "id": "WeightedMean.Weight.average",
+   "verdict": "agrees",
+   "why": "The code defines the average as meanValue of x ↦ w(x) f(x), so it is ∫₀¹ w f with the value 0 when wf is not integrable, as the reading says.",
+   "claims": []
+  },
+  {
+   "id": "WeightedMean.average_bounded",
+   "verdict": "agrees",
+   "why": "The hypotheses ε>0, a weight w, f continuous on ℝ, and |f| ≤ C on the closed interval [0,1], together with the conclusion |m_w(f)| ≤ C, all match the code. The remarks about true integrals and about positivity are correct.",
+   "claims": []
+  }
+ ]
+}

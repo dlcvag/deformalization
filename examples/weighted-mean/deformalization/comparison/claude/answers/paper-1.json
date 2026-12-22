@@ -1,0 +1,36 @@
+{
+ "items": [
+  {
+   "id": "WeightedMean.meanValue",
+   "verdict": "same",
+   "why": "The Lean definition is ∫₀¹ f, as in eq:mean. The paper defines m(f) only for continuous f, and for those the Lean value is the same; the Lean also gives a value for other f, which the paper never uses.",
+   "claims": []
+  },
+  {
+   "id": "WeightedMean.Weight",
+   "verdict": "same",
+   "why": "The fields match the paper: w is continuous on ℝ, w ≥ ε everywhere and m(w) = 1, with ε any real number, as in 'Let ε∈ℝ'.",
+   "claims": []
+  },
+  {
+   "id": "WeightedMean.Weight.average",
+   "verdict": "same",
+   "why": "The Lean defines m_w(f) as meanValue of x ↦ w(x)f(x), which is the paper's m(wf).",
+   "claims": []
+  },
+  {
+   "id": "WeightedMean.average_bounded",
+   "verdict": "weaker",
+   "why": "The Lean adds the hypothesis 0 < ε, which the paper's theorem doesn't have, so the paper's statement implies the Lean one. The converse fails: the paper's statement, which allows any ε ∈ ℝ, is false when ε < 0, and the hypothesis also leaves out the true case ε = 0.",
+   "claims": [
+    {
+     "severity": "error",
+     "lean": "(hε : 0 < ε)",
+     "text": "Let $w$ be a weight, and let $f\\colon\\R\\to\\R$ be continuous with $|f|\\le C$ on $[0,1]$. Then",
+     "problem": "The paper's theorem puts no condition on ε (def:weight says 'Let ε∈ℝ'), and the Lean assumes ε > 0. For ε < 0 the paper's claim is false. Take w equal to 1+3(2x−1) on [0,1] and constant outside it. Then w is continuous, w ≥ −2 and m(w) = 1, but w < 0 on part of [0,1]. A continuous f with |f| ≤ 1 that is close to sign(w) gives m_w(f) close to ∫₀¹|w| = 5/3 > 1. The step in the paper's proof that fails is $|m(wf)| \\le \\int_0^1 w|f|$, which needs w ≥ 0. The Lean hypothesis fixes this, but it asks for more than the proof needs: ε ≥ 0 is enough, and with 0 < ε the case ε = 0 is left out.",
+     "correction": "The theorem should assume that the weight is nonnegative, i.e. ε ≥ 0, for example by writing 'Let w be a weight with ε ≥ 0' (or with ε > 0, as in the Lean). Without this the statement is false."
+    }
+   ]
+  }
+ ]
+}

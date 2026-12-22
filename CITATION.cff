@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this skill, please cite it."
+type: software
+title: "Deformalization: checking that a Lean formalization says what its paper says"
+authors:
+  - family-names: Gomes
+    given-names: Diogo
+version: 0.1.0
+date-released: 2026-12-22
+license: Apache-2.0
+repository-code: "https://github.com/dlcvag/deformalization"
+references:
+  - type: software
+    title: "Readback: reading compiled Lean developments back into mathematics"
+    authors:
+      - family-names: Naskręcki
+        given-names: B.
+    version: 0.11.2
+    year: 2026
+    url: "https://github.com/nasqret/readback"
+    notes: "Ideas, not code. See DESIGN.md."

@@ -1,0 +1,76 @@
+{
+ "items": [
+  {
+   "id": "D01",
+   "parts": [
+    {
+     "lean": "noncomputable def D01 (f : ℝ → ℝ) : ℝ :=",
+     "says": "For a real function $f$ defined on the whole real line, define a real number $D01(f)$ as follows."
+    },
+    {
+     "lean": "∫ x in (0 : ℝ)..1, f x",
+     "says": "It is the integral of $f$ from $0$ to $1$ with respect to Lebesgue measure."
+    }
+   ],
+   "reading": "For any function $f:\\mathbb{R}\\to\\mathbb{R}$, $D01(f) = \\int_0^1 f(x)\\,dx$, the Lebesgue integral of $f$ over the interval from $0$ to $1$. $f$ is given on all of $\\mathbb{R}$, but only its values on $[0,1]$ matter. Lean takes the interval $(0,1]$, but since a single point has measure zero this is the same as $[0,1]$. No hypothesis is placed on $f$. If $f$ is not Lebesgue integrable on $[0,1]$ (including when it is not measurable), the value is $0$ by convention.",
+   "defaults": [
+    "If $f$ is not integrable on $[0,1]$, Lean's integral gives $0$ instead of being undefined. This changes the meaning whenever $D01$ is applied to such an $f$.",
+    "The interval integral `∫ x in a..b` is taken over $(a,b]$ with the default measure, which is Lebesgue measure. Since $0\\le 1$ there is no sign flip, and leaving out the endpoint makes no difference."
+   ],
+   "doubts": []
+  },
+  {
+   "id": "D02",
+   "parts": [
+    {
+     "lean": "structure D02 (ε : ℝ) where",
+     "says": "For a real number $\\varepsilon$ (no condition on it), an object of type $D02(\\varepsilon)$ consists of the following data and properties."
+    },
+    {
+     "lean": "D02_1 : ℝ → ℝ",
+     "says": "A function $w:\\mathbb{R}\\to\\mathbb{R}$."
+    },
+    {
+     "lean": "D02_2 : Continuous D02_1",
+     "says": "$w$ is continuous on all of $\\mathbb{R}$."
+    },
+    {
+     "lean": "D02_3 : ∀ x, ε ≤ D02_1 x",
+     "says": "For every real $x$, $w(x) \\ge \\varepsilon$."
+    },
+    {
+     "lean": "D02_4 : D01 D02_1 = 1",
+     "says": "$\\int_0^1 w(x)\\,dx = 1$."
+    }
+   ],
+   "reading": "Let $\\varepsilon$ be any real number. An element of $D02(\\varepsilon)$ is a function $w:\\mathbb{R}\\to\\mathbb{R}$ such that (1) $w$ is continuous on the whole real line; (2) $w(x)\\ge\\varepsilon$ for every $x\\in\\mathbb{R}$, not only for $x\\in[0,1]$; and (3) $\\int_0^1 w(x)\\,dx = 1$. Because $w$ is continuous, it is integrable on $[0,1]$, so condition (3) is a real integral and not the default value $0$.",
+   "defaults": [
+    "Condition (3) uses $D01$, which would give $0$ for a function that is not integrable. Here $w$ is continuous and so integrable on $[0,1]$, so this default never applies."
+   ],
+   "doubts": [
+    "Nothing restricts $\\varepsilon$. If $\\varepsilon>1$, then $\\int_0^1 w \\ge \\varepsilon > 1$, so $D02(\\varepsilon)$ is empty. If $\\varepsilon\\le 0$, the lower bound does not make $w$ positive, and $w$ may vanish or be negative.",
+    "The lower bound $w\\ge\\varepsilon$ is required on all of $\\mathbb{R}$, but only the values on $[0,1]$ enter the integral. Outside $[0,1]$ the condition is an extra constraint. It is harmless, since a $w$ that works on $[0,1]$ can always be extended continuously while keeping the bound."
+   ]
+  },
+  {
+   "id": "D03",
+   "parts": [
+    {
+     "lean": "noncomputable def D03 {ε : ℝ} (w : D02 ε) (f : ℝ → ℝ) : ℝ :=",
+     "says": "Given a real $\\varepsilon$ (implicit), an element $w$ of $D02(\\varepsilon)$ and a function $f:\\mathbb{R}\\to\\mathbb{R}$, define a real number."
+    },
+    {
+     "lean": "D01 (fun x ↦ w.D02_1 x * f x)",
+     "says": "It is $\\int_0^1 w(x) f(x)\\,dx$, where $w(x)$ is the function stored in $w$."
+    }
+   ],
+   "reading": "Let $\\varepsilon\\in\\mathbb{R}$. Let $w\\in D02(\\varepsilon)$: a continuous function on $\\mathbb{R}$ with $w\\ge\\varepsilon$ everywhere and $\\int_0^1 w = 1$. Let $f:\\mathbb{R}\\to\\mathbb{R}$ be arbitrary. Then $D03(w,f) = \\int_0^1 w(x)\\,f(x)\\,dx$. Only the values of $w$ and $f$ on $[0,1]$ matter. No integrability or measurability is assumed for $f$. If the product $w\\cdot f$ is not integrable on $[0,1]$, the value is $0$ by convention.",
+   "defaults": [
+    "If $w f$ is not integrable on $[0,1]$, the result is $0$. When $\\varepsilon>0$, $w$ is continuous and bounded between $\\varepsilon$ and a maximum on $[0,1]$, so $wf$ is integrable exactly when $f$ is, and the value is $0$ exactly for non-integrable $f$. When $\\varepsilon\\le 0$, $w$ may vanish, and $wf$ can be integrable even though $f$ is not."
+   ],
+   "doubts": [
+    "$f$ is completely arbitrary, so the convention of returning $0$ for non-integrable $f$ is part of what the definition means."
+   ]
+  }
+ ]
+}

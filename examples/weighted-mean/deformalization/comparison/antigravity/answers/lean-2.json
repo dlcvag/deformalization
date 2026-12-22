@@ -1,0 +1,10 @@
+{
+ "items": [
+  {
+   "claims": [],
+   "id": "WeightedMean.average_bounded",
+   "verdict": "agrees",
+   "why": "The human reading accurately captures all hypotheses, quantifiers, domains, inequalities, and the conclusion of the Lean theorem: ε > 0, w : Weight ε, continuous f : ℝ → ℝ, C ∈ ℝ with |f(x)| ≤ C on [0, 1], and |w.average f| ≤ C. Its additional remarks on integrability and on the strictness of 0 < ε are also mathematically accurate."
+  }
+ ]
+}

@@ -1,0 +1,542 @@
+{
+ "schema_version": 2,
+ "document": "deformalization.tex",
+ "front": {
+  "kinds": {
+   "def": 2,
+   "structure": 1,
+   "theorem": 1
+  },
+  "lines": 36,
+  "passages": 3,
+  "paper": "paper.tex",
+  "paper_pdf": "paper.pdf",
+  "first": "D01",
+  "last": "D04",
+  "results": [
+   {
+    "id": "D04",
+    "title": "The weighted mean of a bounded function",
+    "paper": "Theorem 2.1",
+    "page": "1",
+    "target": "theorem.2.1"
+   }
+  ],
+  "pitfalls": {
+   "readers": [
+    {
+     "reader": "Antigravity",
+     "model": "gemini-4-neon-high",
+     "last": "2026-12-22"
+    },
+    {
+     "reader": "Claude",
+     "model": "claude-opus-5-5",
+     "last": "2026-12-22"
+    },
+    {
+     "reader": "Codex",
+     "model": "gpt-6.3-astra",
+     "last": "2026-12-22"
+    }
+   ],
+   "claims": 3,
+   "current": true,
+   "statuses": {
+    "known": 3
+   },
+   "points": [
+    {
+     "status": "known",
+     "text": "The paper's theorem also assumes that f is continuous on ℝ.",
+     "entries": [
+      "D04"
+     ],
+     "claims": 1
+    },
+    {
+     "status": "known",
+     "text": "The comment is loose, and the statement is right: it has the hypothesis 0 < ε. The paper's theorem doesn't have it (see the comparisons).",
+     "entries": [
+      "D04"
+     ],
+     "claims": 1
+    },
+    {
+     "status": "known",
+     "text": "For ε > 1 there is no weight, and the theorem says nothing, as in the paper. For ε ≤ 1 the constant function 1 is a weight.",
+     "entries": [
+      "D02",
+      "D04"
+     ],
+     "claims": 1
+    }
+   ]
+  },
+  "blind": {
+   "readers": [
+    {
+     "reader": "Antigravity",
+     "model": "gemini-4-neon-high",
+     "last": "2026-12-22"
+    },
+    {
+     "reader": "Claude",
+     "model": "claude-opus-5-5",
+     "last": "2026-12-22"
+    },
+    {
+     "reader": "Codex",
+     "model": "gpt-6.3-astra",
+     "last": "2026-12-22"
+    }
+   ],
+   "declarations": 4,
+   "current": true
+  },
+  "readings": {
+   "by": "Claude (claude-opus-5-6)",
+   "drafted": "from blind"
+  },
+  "comparison": {
+   "settled_by": "Claude (claude-opus-5-6)",
+   "tasks": {
+    "lean": {
+     "models": [
+      {
+       "reader": "Antigravity",
+       "model": "gemini-4-neon-high",
+       "last": "2026-12-22"
+      },
+      {
+       "reader": "Claude",
+       "model": "claude-opus-5-5",
+       "last": "2026-12-22"
+      },
+      {
+       "reader": "Codex",
+       "model": "gpt-6.3-astra",
+       "last": "2026-12-22"
+      }
+     ],
+     "verdicts": {
+      "D01": {
+       "antigravity": "agrees",
+       "claude": "agrees",
+       "codex": "agrees"
+      },
+      "D02": {
+       "antigravity": "agrees",
+       "claude": "agrees",
+       "codex": "agrees"
+      },
+      "D03": {
+       "antigravity": "agrees",
+       "claude": "agrees",
+       "codex": "agrees"
+      },
+      "D04": {
+       "antigravity": "agrees",
+       "claude": "agrees",
+       "codex": "agrees"
+      }
+     },
+     "pending": [],
+     "claims": 0,
+     "statuses": {},
+     "points": []
+    },
+    "paper": {
+     "models": [
+      {
+       "reader": "Antigravity",
+       "model": "gemini-4-neon-high",
+       "last": "2026-12-22"
+      },
+      {
+       "reader": "Claude",
+       "model": "claude-opus-5-5",
+       "last": "2026-12-22"
+      },
+      {
+       "reader": "Codex",
+       "model": "gpt-6.3-astra",
+       "last": "2026-12-22"
+      }
+     ],
+     "verdicts": {
+      "D01": {
+       "antigravity": "same",
+       "claude": "same",
+       "codex": "same"
+      },
+      "D02": {
+       "antigravity": "same",
+       "claude": "same",
+       "codex": "same"
+      },
+      "D03": {
+       "antigravity": "same",
+       "claude": "same",
+       "codex": "same"
+      },
+      "D04": {
+       "antigravity": "weaker",
+       "claude": "weaker",
+       "codex": "weaker"
+      }
+     },
+     "pending": [],
+     "claims": 6,
+     "statuses": {
+      "confirmed": 3,
+      "known": 2,
+      "corrected": 1
+     },
+     "points": [
+      {
+       "status": "confirmed",
+       "text": "The paper's Theorem 2.1 is false as stated: for ε < 0 a weight can be negative. With w(x) = 12x − 5 on [0,1], extended by constants, f(x) = 2x − 1 and C = 1, the mean of w is 1 and the weighted mean of f is 2. The paper needs a hypothesis: ε > 0, as in the Lean, or only ε ≥ 0.",
+       "entries": [
+        "D04"
+       ],
+       "claims": 3
+      },
+      {
+       "status": "corrected",
+       "text": "The note now says that the two weighted means agree for continuous f.",
+       "entries": [
+        "D03"
+       ],
+       "claims": 1
+      },
+      {
+       "status": "known",
+       "text": "The Lean defines the mean for every function, and the two agree for continuous ones. The note says so.",
+       "entries": [
+        "D01"
+       ],
+       "claims": 1
+      },
+      {
+       "status": "known",
+       "text": "The Lean defines the weighted mean for every function, and the two agree for continuous ones. The note says so.",
+       "entries": [
+        "D03"
+       ],
+       "claims": 1
+      }
+     ]
+    }
+   },
+   "open": 0
+  },
+  "conclusions": {
+   "checked_by": "Claude (claude-opus-5-6)",
+   "ids": {
+    "WeightedMean.meanValue": "D01",
+    "WeightedMean.Weight": "D02",
+    "WeightedMean.Weight.average": "D03",
+    "WeightedMean.average_bounded": "D04"
+   },
+   "current": true,
+   "models": [
+    {
+     "reader": "Antigravity",
+     "model": "gemini-4-neon-high",
+     "last": "2026-12-22",
+     "said": {
+      "check_by_hand": [
+       "Decide whether the intended theorem of the paper is for strictly positive weights (0 < ε), all nonnegative weights (0 ≤ ε), or weights nonnegative on [0, 1], since `WeightedMean.average_bounded` currently proves only the first of these."
+      ],
+      "comments": [
+       "The paper contains a mathematical error: its definition allows any real ε, so a weight can take negative values, which falsifies Theorem 2.1 and the first inequality in its proof. For example, with ε = -2, w(x) = 1 + 3 cos(2πx), f(x) = cos(2πx), and C = 1, we have w ≥ -2, mean 1, and |f| ≤ 1 on [0, 1], yet the weighted mean is 3/2 > 1.",
+       "The paper's proof actually uses only w(x) ≥ 0 on [0, 1], which is guaranteed by 0 ≤ ε. Relaxing the hypothesis of `WeightedMean.average_bounded` from 0 < ε to 0 ≤ ε (or directly assuming w ≥ 0 on [0, 1]) would recover all valid nonnegative weights, including those attaining or approaching zero."
+      ],
+      "definitions": {
+       "differences": [],
+       "text": "All three definitions match the paper accurately. `WeightedMean.meanValue` defines the integral over [0, 1], `WeightedMean.Weight` defines a continuous function on ℝ bounded below by an arbitrary real ε with mean 1, and `WeightedMean.Weight.average` defines the weighted mean of a function. Lean accepts arbitrary functions in the mean definitions, which does not affect the theorem since continuity is assumed.",
+       "verdict": "faithful"
+      },
+      "generalizations": [],
+      "not_formalized": [],
+      "overall": {
+       "text": "The formalization captures the definitions of the paper faithfully and formalizes its main estimate, Theorem 2.1, with one important difference: `WeightedMean.average_bounded` adds the extra hypothesis 0 < ε that is absent from the paper. Because the paper allows any real ε, its stated theorem is actually false when weights can be negative, so a nonnegativity assumption is needed to make the result true. However, Lean's strict condition 0 < ε is stronger than the minimal repair 0 ≤ ε and unnecessarily excludes nonnegative weights that attain or approach zero.",
+       "verdict": "faithful with differences"
+      },
+      "restrictions": [
+       {
+        "declarations": [
+         "WeightedMean.average_bounded"
+        ],
+        "lean": "theorem average_bounded {ε : ℝ} (hε : 0 < ε) (w : Weight ε) (f : ℝ → ℝ) (C : ℝ)\n    (hf : Continuous f) (hC : ∀ x ∈ Icc (0 : ℝ) 1, |f x| ≤ C) :\n    |w.average f| ≤ C",
+        "text": "Theorem 2.1 in the paper imposes no sign condition on ε, whereas `WeightedMean.average_bounded` requires 0 < ε. Although some nonnegativity assumption is needed because the paper's unrestricted statement is false for ε < 0, the strict inequality 0 < ε also excludes the valid ε = 0 case, such as w(x) = 1 + cos(2πx) or any nonnegative weight that vanishes anywhere on ℝ or decays to zero at infinity."
+       }
+      ],
+      "theorems": {
+       "items": [
+        {
+         "id": "WeightedMean.average_bounded",
+         "text": "Matches Theorem 2.1 in its continuity, bound, and conclusion, but adds the hypothesis 0 < ε absent from the paper. That addition repairs the paper's false negative-weight cases, yet it is stricter than 0 ≤ ε and excludes valid nonnegative weights that reach or approach zero.",
+         "verdict": "weaker"
+        }
+       ],
+       "text": "The paper's sole theorem, Theorem 2.1, is formalized as `WeightedMean.average_bounded`, but with the added hypothesis 0 < ε. This makes the Lean statement strictly weaker than the paper's literal claim. While the paper's unrestricted claim is false for negative ε, Lean's strict inequality also excludes the valid ε = 0 case of nonnegative weights with infimum zero.",
+       "verdict": "faithful with differences"
+      }
+     },
+     "notes": []
+    },
+    {
+     "reader": "Claude",
+     "model": "claude-opus-5-5",
+     "last": "2026-12-22",
+     "said": {
+      "overall": {
+       "verdict": "faithful with differences",
+       "text": "The definitions of the mean, of a weight and of the weighted mean match the paper exactly, and the theorem has the paper's hypotheses and conclusion, with one more hypothesis, 0 < ε. With that hypothesis the Lean theorem is weaker than the paper's Theorem 2.1 as written. But the paper's statement, which allows any real ε, is false for ε < 0, and the hypothesis turns it into a correct statement. The cost is that the true case ε = 0, where w ≥ 0, is no longer covered."
+      },
+      "definitions": {
+       "verdict": "faithful",
+       "text": "`meanValue` is the integral of f over [0,1], as in eq:mean. `Weight` has exactly the paper's three conditions: w continuous on ℝ, w ≥ ε everywhere, m(w) = 1, for any real ε. `Weight.average` is m(wf). The Lean also gives a value of the mean for functions that are not continuous, but no theorem uses it.",
+       "differences": []
+      },
+      "theorems": {
+       "verdict": "faithful with differences",
+       "text": "There is one theorem, Theorem 2.1. It is weaker than the paper's statement because of the added hypothesis 0 < ε, and that hypothesis is what makes it true.",
+       "items": [
+        {
+         "id": "WeightedMean.average_bounded",
+         "verdict": "weaker",
+         "text": "This is Theorem 2.1 with the extra hypothesis 0 < ε, so the paper's statement implies the Lean one but not the other way round. The paper's version is false for ε < 0. The Lean version is correct, but it leaves out ε = 0, a case that is also true."
+        }
+       ]
+      },
+      "restrictions": [
+       {
+        "declarations": [
+         "WeightedMean.average_bounded"
+        ],
+        "lean": "(hε : 0 < ε)",
+        "text": "The paper's Theorem 2.1 lets ε be any real number, and the Lean assumes ε > 0. This repairs a false statement, but it asks for more than the proof needs: ε ≥ 0, that is w ≥ 0, is enough. So weights that touch zero are not covered."
+       }
+      ],
+      "generalizations": [],
+      "not_formalized": [],
+      "comments": [
+       "The paper's Theorem 2.1 is false as stated, because Definition 2.1 allows any real ε. Take w(x) = 6x − 2 on [0,1], constant outside it. It is continuous, w ≥ −2 and m(w) = 1, and ∫₀¹ |w| = 5/3. A continuous f with |f| ≤ 1 that is close to the sign of w gives m_w(f) close to 5/3, which is more than 1. The step that fails is |m(wf)| ≤ ∫ w|f|, which needs w ≥ 0."
+      ],
+      "check_by_hand": [
+       "Decide whether the paper meant ε ≥ 0 or ε > 0. If it meant ε ≥ 0, the Lean hypothesis 0 < ε is stricter than the intended theorem, and it could be relaxed to 0 ≤ ε.",
+       "Check the counterexample for ε < 0: w(x) = 6x − 2 on [0,1] has mean 1 and ∫₀¹ |w| = 5/3, which is more than 1."
+      ]
+     },
+     "notes": [
+      "The paper's definition of a weight is Definition 1.1, not 2.1."
+     ]
+    },
+    {
+     "reader": "Codex",
+     "model": "gpt-6.3-astra",
+     "last": "2026-12-22",
+     "said": {
+      "overall": {
+       "verdict": "faithful with differences",
+       "text": "The definitions agree on the paper's domain, and Lean proves the stated estimate with one important additional hypothesis, ε > 0. This repairs a genuine error in the paper. Its definition allows sign-changing weights, for which the estimate can fail. The formal theorem is therefore a correct but narrower version of Theorem 2.1."
+      },
+      "definitions": {
+       "verdict": "faithful",
+       "text": "The mean, the weight conditions and the weighted mean agree with the paper. In particular, both definitions of a weight allow arbitrary real ε. Lean defines both means for arbitrary real-valued functions, but the theorem retains the paper's continuity hypothesis.",
+       "differences": []
+      },
+      "theorems": {
+       "verdict": "faithful with differences",
+       "text": "The sole theorem has the same conclusion as Theorem 2.1, with a stricter hypothesis on the weight.",
+       "items": [
+        {
+         "id": "WeightedMean.average_bounded",
+         "verdict": "weaker",
+         "text": "Lean requires ε > 0, whereas Theorem 2.1 allows any real ε. All other hypotheses and the conclusion agree."
+        }
+       ]
+      },
+      "restrictions": [
+       {
+        "declarations": [
+         "WeightedMean.average_bounded"
+        ],
+        "lean": "(hε : 0 < ε)",
+        "text": "The weight must have a strictly positive global lower bound. This excludes sign-changing weights and also excludes weights that vanish, even though nonnegativity on [0,1] suffices for the estimate."
+       }
+      ],
+      "generalizations": [],
+      "not_formalized": [],
+      "comments": [
+       "The first inequality in the paper's proof implicitly assumes that w is nonnegative. Take ε = −2, w(x) = 1 + 3 cos(2πx), f(x) = cos(2πx) and C = 1. Then w ≥ −2 globally and m(w) = 1, but the weighted mean is 3/2. This disproves Theorem 2.1 as printed."
+      ],
+      "check_by_hand": [
+       "Check the unrestricted choice of ε in the paper's definition against the positivity hypothesis in `WeightedMean.average_bounded`. The cosine example shows why this changes the validity of the theorem."
+      ]
+     },
+     "notes": []
+    }
+   ]
+  },
+  "commit": "",
+  "about": [
+   "The paper and its challenge are invented, to show what a deformalization looks like. The paper has a gap, left there on purpose. No part of a real paper is used."
+  ]
+ },
+ "sources": {
+  "challenge": {
+   "snapshot": "sources/Challenge.lean",
+   "live": "../Challenge.lean",
+   "sha256": "1f5acca3e3e305e174e7fe740d1d858c9d809297b3bc3d3dbeec365ee52b5d2c"
+  },
+  "paper": {
+   "snapshot": "sources/paper.tex",
+   "live": "../paper.tex",
+   "sha256": "08da60e102a7b5f77af8c3e2a9de15754577e8b98902f5ed684ecbf490efe9a0"
+  },
+  "paper_labels": {
+   "snapshot": "sources/paper-labels.aux",
+   "live": "inputs/paper.aux",
+   "sha256": "6b337f15c913b3309b0c7ff168da9d15e6faa7856ee2cddb9639e4cfd58952f4"
+  },
+  "paper_pdf": {
+   "snapshot": "sources/paper.pdf",
+   "live": "../paper.pdf",
+   "sha256": "11ad35e27ff7a2ec7bc6173244aa1f94e744c98f78736ced8faf80d7f4af9642"
+  }
+ },
+ "entries": [
+  {
+   "id": "D01",
+   "declaration": "WeightedMean.meanValue",
+   "kind": "def",
+   "start_line": 14,
+   "end_line": 15,
+   "sha256": "537518d2c092ac26b9f93696889d9711b0eddddd697e9a1ccdb10ba116a42aa4",
+   "paper_quotes": [
+    "mean"
+   ],
+   "comparison_keys": {
+    "lean": "566fbfee0ded770a83c106c301ac9179ecb59b74457584f48f3a218182d9e9fc",
+    "paper": "9cf488221d23d7f3dc258007553acb53eca186f945d2495950539fc9f72f09f8"
+   },
+   "printed_reading_sha256": "2ce8826df26913a4205ed2a0c17b49f213b82b90c9ad7f6b6a4c359bb922335a",
+   "relation": "definition",
+   "holes": 0
+  },
+  {
+   "id": "D02",
+   "declaration": "WeightedMean.Weight",
+   "kind": "structure",
+   "start_line": 17,
+   "end_line": 22,
+   "sha256": "308a7104616a7b3a72427a99f673727e40723aee05e028daa297cbd3dc54c615",
+   "paper_quotes": [
+    "weight"
+   ],
+   "comparison_keys": {
+    "lean": "79bcaf528a98c2de275e4588195997d08ce26c1d21a1e78e5af9975a8682bbba",
+    "paper": "3b57803f2428670ba343e6fdcc9ffc0120bcd6c6733ecc84b15a7ca15c15dcb7"
+   },
+   "printed_reading_sha256": "f2ae25d030e1e654480da4fb8ccb709e5ac91e3a116372b59b3df2256f89d508",
+   "relation": "definition",
+   "holes": 0
+  },
+  {
+   "id": "D03",
+   "declaration": "WeightedMean.Weight.average",
+   "kind": "def",
+   "start_line": 24,
+   "end_line": 26,
+   "sha256": "4520ceba5aa7ecc81e7d676a2b53fb1c2da2fa9b90bc747e7f0c4ef80bc950bd",
+   "paper_quotes": [
+    "weight"
+   ],
+   "comparison_keys": {
+    "lean": "912d7e87c57ff65897e51a7af5641a15d017fa80e1e78aa4f46d88a397747ba6",
+    "paper": "c0d64f6c3f564249cb883ddb191d378ec64e0fd20e89954472ad1a19390845c6"
+   },
+   "printed_reading_sha256": "c9eaf7767610e6e7eb3c63c3a341e7ccce30be805244b26cf037d7cc7fbf8e7d",
+   "relation": "definition",
+   "holes": 0
+  },
+  {
+   "id": "D04",
+   "declaration": "WeightedMean.average_bounded",
+   "kind": "theorem",
+   "start_line": 30,
+   "end_line": 34,
+   "sha256": "ea50fe6b049b1e0cef6587ca3586f793d125d9bc5adf4226540cbbaeb31633db",
+   "paper_quotes": [
+    "bounded"
+   ],
+   "comparison_keys": {
+    "lean": "b99cf12f94f7f4018c8c0cc00ffd6a7a3771473f5094f4758629eb6306de8ee3",
+    "paper": "7ef2a4a08c4245f60476c178d25d73a9819e18415bbcb69df0513916802f870f"
+   },
+   "printed_reading_sha256": "7cdadc8765aa3ec493de2723571291a475ea9f2cff99e341cba3a1fd69e91190",
+   "relation": "statement",
+   "holes": 1
+  }
+ ],
+ "quotes": [
+  {
+   "id": "mean",
+   "number_here": "P1",
+   "first": "D01",
+   "start_line": 15,
+   "end_line": 18,
+   "sha256": "88b31415d75e3f2b6af02411e189bc7e50d14cefdddffece9da8780ab5e097b6",
+   "label": "eq:mean",
+   "number": "1",
+   "page": "1",
+   "target": "equation.1.1",
+   "cited": [
+    "D01"
+   ]
+  },
+  {
+   "id": "weight",
+   "number_here": "P2",
+   "first": "D02",
+   "start_line": 20,
+   "end_line": 23,
+   "sha256": "fb79c58b004321ffe1941aefefda5e51c76e894a4c78b4b3a456cc9f8d1e1ffc",
+   "label": "def:weight",
+   "number": "1.1",
+   "page": "1",
+   "target": "theorem.1.1",
+   "cited": [
+    "D02",
+    "D03"
+   ]
+  },
+  {
+   "id": "bounded",
+   "number_here": "P3",
+   "first": "D04",
+   "start_line": 27,
+   "end_line": 32,
+   "sha256": "19f3744f39c7d6703521bbb5b3429e31ae626de5ce19e3f8e10741416df2fa55",
+   "label": "thm:bounded",
+   "number": "2.1",
+   "page": "1",
+   "target": "theorem.2.1",
+   "cited": [
+    "D04"
+   ]
+  }
+ ],
+ "theorem_names": [
+  "WeightedMean.average_bounded"
+ ],
+ "full_challenge": {
+  "start_line": 1,
+  "end_line": 36,
+  "sha256": "1f5acca3e3e305e174e7fe740d1d858c9d809297b3bc3d3dbeec365ee52b5d2c"
+ }
+}

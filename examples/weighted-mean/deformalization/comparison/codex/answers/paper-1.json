@@ -1,0 +1,52 @@
+{
+ "items": [
+  {
+   "id": "WeightedMean.meanValue",
+   "verdict": "same",
+   "why": "Both definitions give the integral over [0,1] for every continuous real-valued function on ℝ. The note correctly identifies the difference in their domains.",
+   "claims": [
+    {
+     "severity": "remark",
+     "lean": "noncomputable def meanValue (f : ℝ → ℝ) : ℝ := ∫ x in (0 : ℝ)..1, f x",
+     "text": "For a continuous function $f$ on $\\R$, let",
+     "problem": "Lean defines the mean for arbitrary functions, whereas the paper introduces it only for continuous functions. This does not affect agreement on the paper's domain.",
+     "correction": "The existing note correctly states the qualification."
+    }
+   ]
+  },
+  {
+   "id": "WeightedMean.Weight",
+   "verdict": "same",
+   "why": "Both require global continuity, a global lower bound ε and mean one. Neither definition requires ε to be positive.",
+   "claims": []
+  },
+  {
+   "id": "WeightedMean.Weight.average",
+   "verdict": "same",
+   "why": "Both define the weighted mean as the mean of the pointwise product wf. For continuous f, this product is continuous because every weight is continuous.",
+   "claims": [
+    {
+     "severity": "remark",
+     "lean": "noncomputable def Weight.average {ε : ℝ} (w : Weight ε) (f : ℝ → ℝ) : ℝ :=",
+     "text": "The \\emph{weighted mean} of $f$ is $m_w(f)=m(wf)$.",
+     "problem": "Lean accepts arbitrary f. The paper's definition uses m, which lines 15–18 introduce only for continuous functions. The definitions agree in the paper's setting.",
+     "correction": "Qualify the note by saying that the weighted means agree for continuous f."
+    }
+   ]
+  },
+  {
+   "id": "WeightedMean.average_bounded",
+   "verdict": "weaker",
+   "why": "Lean requires ε > 0, whereas the paper allows arbitrary real ε. The paper's estimate can fail for sign-changing weights, as the note correctly observes.",
+   "claims": [
+    {
+     "severity": "error",
+     "lean": "(hε : 0 < ε)",
+     "text": "Let $w$ be a weight, and let $f\\colon\\R\\to\\R$ be continuous with $|f|\\le C$ on $[0,1]$. Then",
+     "problem": "The definition in lines 20–23 permits negative weights, and the proof in line 35 implicitly assumes nonnegativity. For example, take ε = −2, w(x) = 1 + 3 cos(2πx), f(x) = cos(2πx) and C = 1. Then w ≥ −2 globally and m(w) = 1, but m_w(f) = 3/2 > 1.",
+     "correction": "Add ε > 0 to the paper's theorem to match Lean. The weaker condition w ≥ 0 on [0,1] would also suffice for the paper's proof."
+    }
+   ]
+  }
+ ]
+}

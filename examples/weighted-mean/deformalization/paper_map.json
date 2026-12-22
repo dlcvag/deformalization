@@ -1,0 +1,98 @@
+{
+  "title": "Weighted means of bounded functions",
+  "authors": "An invented example",
+  "header": "Weighted means of bounded functions",
+  "date": "22 December 2026",
+  "sources": {
+    "challenge": "../Challenge.lean",
+    "paper": "../paper.tex",
+    "paper_labels": "inputs/paper.aux",
+    "paper_pdf": "../paper.pdf"
+  },
+  "readings": {
+    "by": "Claude (claude-opus-5-6)",
+    "drafted": "from blind"
+  },
+  "about": [
+    "The paper and its challenge are invented, to show what a deformalization looks like. The paper has a gap, left there on purpose. No part of a real paper is used."
+  ],
+  "conventions": [
+    "In Lean an integral is $0$ when the integrand is not integrable. A weight is continuous, and so is $f$ in the theorem, so no integral in the theorem is of this kind."
+  ],
+  "paper_macros": [],
+  "sections": [
+    {
+      "title": "Weights",
+      "entries": [
+        {
+          "declaration": "WeightedMean.meanValue",
+          "title": "The mean over the unit interval",
+          "relation": "definition",
+          "quotes": [
+            "mean"
+          ],
+          "reading": "For any function $f\\colon\\R\\to\\R$, the number $m(f)=\\int_0^1 f(x)\\,dx$, with Lebesgue measure. No regularity is asked of $f$. If $f$ is not integrable on $[0,1]$, Lean gives $m(f)=0$.",
+          "paper_note": "The paper's $m(f)$, which it defines only for continuous $f$. For those the two agree."
+        },
+        {
+          "declaration": "WeightedMean.Weight",
+          "title": "Weights",
+          "relation": "definition",
+          "quotes": [
+            "weight"
+          ],
+          "reading": "Let $\\varepsilon$ be any real number. A weight is a function $w\\colon\\R\\to\\R$ such that (1) $w$ is continuous on $\\R$; (2) $w(x)\\ge\\varepsilon$ for every $x\\in\\R$, not only in $[0,1]$; (3) $m(w)=1$. The sign of $\\varepsilon$ is free, so a weight may take negative values when $\\varepsilon<0$. If $\\varepsilon>1$ there is no weight.",
+          "paper_note": "The paper's definition of a weight, with the same freedom in the sign of $\\varepsilon$."
+        },
+        {
+          "declaration": "WeightedMean.Weight.average",
+          "title": "The weighted mean",
+          "relation": "definition",
+          "quotes": [
+            "weight"
+          ],
+          "reading": "For a weight $w$, with any $\\varepsilon$, and any function $f\\colon\\R\\to\\R$, the number $m_w(f)=m(wf)=\\int_0^1 w(x)f(x)\\,dx$. If $wf$ is not integrable on $[0,1]$, Lean gives $m_w(f)=0$.",
+          "paper_note": "The paper's $m_w(f)$. The two agree for continuous $f$, for which the paper defines $m$."
+        }
+      ]
+    },
+    {
+      "title": "The estimate",
+      "entries": [
+        {
+          "declaration": "WeightedMean.average_bounded",
+          "title": "The weighted mean of a bounded function",
+          "relation": "statement",
+          "quotes": [
+            "bounded"
+          ],
+          "reading": "Let $\\varepsilon>0$, let $w$ be a weight for $\\varepsilon$, let $f\\colon\\R\\to\\R$ be continuous on $\\R$, and let $C\\in\\R$ be such that $|f(x)|\\le C$ for every $x\\in[0,1]$. Then $|m_w(f)|\\le C$. Both $w$ and $f$ are continuous, so the integral is a true one. The hypothesis $\\varepsilon>0$ makes $w$ positive. For the estimate, $\\varepsilon\\ge0$ would be enough, and the Lean leaves out the case $\\varepsilon=0$.",
+          "paper_note": "The paper's theorem, with one more hypothesis, $\\varepsilon>0$. The paper allows any $\\varepsilon\\in\\R$, and then the estimate can fail."
+        }
+      ]
+    }
+  ],
+  "quotes": [
+    {
+      "id": "mean",
+      "start_line": 15,
+      "end_line": 18,
+      "title": "The mean",
+      "label": "eq:mean"
+    },
+    {
+      "id": "weight",
+      "start_line": 20,
+      "end_line": 23,
+      "title": "Weights",
+      "label": "def:weight"
+    },
+    {
+      "id": "bounded",
+      "start_line": 27,
+      "end_line": 32,
+      "title": "The estimate",
+      "label": "thm:bounded"
+    }
+  ]
+}

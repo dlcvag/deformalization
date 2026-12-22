@@ -1,0 +1,43 @@
+{
+ "items": [
+  {
+   "id": "D04",
+   "parts": [
+    {
+     "lean": "theorem D04 {ε : ℝ} (hε : 0 < ε)",
+     "says": "Let $\\varepsilon$ be a real number with $\\varepsilon>0$."
+    },
+    {
+     "lean": "(w : Weight ε)",
+     "says": "Let $w$ be a weight whose underlying function $W\\colon\\mathbb R\\to\\mathbb R$ is continuous on all of $\\mathbb R$, satisfies $W(x)\\geq\\varepsilon$ for every real $x$, and satisfies $\\int_0^1 W(x)\\,dx=1$."
+    },
+    {
+     "lean": "(f : ℝ → ℝ) (C : ℝ)",
+     "says": "Let $f\\colon\\mathbb R\\to\\mathbb R$ be a function and $C$ a real number."
+    },
+    {
+     "lean": "(hf : Continuous f)",
+     "says": "Assume that $f$ is continuous on all of $\\mathbb R$."
+    },
+    {
+     "lean": "(hC : ∀ x ∈ Icc (0 : ℝ) 1, |f x| ≤ C) :",
+     "says": "Assume that $|f(x)|\\leq C$ for every $x$ in the closed interval $[0,1]$."
+    },
+    {
+     "lean": "|w.average f| ≤ C := by",
+     "says": "Then $\\left|\\int_0^1 W(x)f(x)\\,dx\\right|\\leq C$."
+    },
+    {
+     "lean": "sorry",
+     "says": "The proof is omitted."
+    }
+   ],
+   "reading": "For every real $\\varepsilon>0$, let $w$ be any weight with underlying function $W\\colon\\mathbb R\\to\\mathbb R$ continuous on all of $\\mathbb R$, satisfying $W(x)\\geq\\varepsilon$ for every $x\\in\\mathbb R$ and $\\int_0^1 W(x)\\,dx=1$. For every function $f\\colon\\mathbb R\\to\\mathbb R$ and every real number $C$, suppose that $f$ is continuous on all of $\\mathbb R$ and that $|f(x)|\\leq C$ for every $x\\in[0,1]$. Then $\\left|\\int_0^1 W(x)f(x)\\,dx\\right|\\leq C$. Both functions are given on the whole real line, although the integrals use only their values on $(0,1]$. The same given bound $C$, independent of $x$, appears in the hypothesis and the conclusion.",
+   "defaults": [
+    "The normalization integral $\\int_0^1 W(x)\\,dx$ would be zero if $W$ were not integrable on the interval. Continuity guarantees integrability here.",
+    "The weighted integral $\\int_0^1 W(x)f(x)\\,dx$ would be zero if the product were not integrable on the interval. Continuity of both functions guarantees integrability here."
+   ],
+   "doubts": []
+  }
+ ]
+}

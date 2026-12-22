@@ -1,0 +1,28 @@
+{
+ "items": [
+  {
+   "claims": [],
+   "id": "WeightedMean.meanValue",
+   "verdict": "agrees",
+   "why": "The human reading accurately states the domain (all functions ℝ → ℝ with no regularity assumption), the definition as the Lebesgue integral over [0, 1] (equivalent to (0, 1] up to a null set), and Lean's default value of 0 when f is not integrable on [0, 1]."
+  },
+  {
+   "claims": [],
+   "id": "WeightedMean.Weight",
+   "verdict": "agrees",
+   "why": "The human reading matches all parameters and fields of the structure: an unconstrained real parameter ε, a function w : ℝ → ℝ continuous on all of ℝ, the global lower bound w(x) ≥ ε for all x ∈ ℝ, and meanValue w = 1, along with accurate remarks on negative ε and emptiness for ε > 1."
+  },
+  {
+   "claims": [],
+   "id": "WeightedMean.Weight.average",
+   "verdict": "agrees",
+   "why": "The human reading accurately describes Weight.average as m(wf) = ∫_0^1 w(x)f(x) dx for any weight w (with arbitrary ε ∈ ℝ) and any function f : ℝ → ℝ, including Lean's default value of 0 when wf is not integrable on [0, 1]."
+  },
+  {
+   "claims": [],
+   "id": "WeightedMean.average_bounded",
+   "verdict": "agrees",
+   "why": "The human reading matches every hypothesis, quantifier, interval, inequality, and conclusion of the Lean theorem, and its explanatory remarks on integrability and positivity of w are mathematically accurate."
+  }
+ ]
+}

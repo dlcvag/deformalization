@@ -1,0 +1,10 @@
+{
+ "items": [
+  {
+   "id": "WeightedMean.average_bounded",
+   "verdict": "agrees",
+   "why": "The reading matches all hypotheses and the conclusion, including global continuity, the bound on the closed interval [0,1], and the strict condition ε > 0. The additional observation that ε ≥ 0 would suffice is mathematically correct and clearly distinguished from the Lean statement.",
+   "claims": []
+  }
+ ]
+}

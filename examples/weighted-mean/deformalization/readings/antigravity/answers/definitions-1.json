@@ -1,0 +1,71 @@
+{
+ "items": [
+  {
+   "defaults": [
+    "The interval integral `∫ x in (0 : ℝ)..1, f x` is total in Lean: whenever $f$ is not Lebesgue integrable on $(0, 1]$ (equivalently on $[0, 1]$)—that is, $f$ is not almost everywhere measurable on $(0, 1]$ or $\\int_0^1 |f(x)|\\,dx = \\infty$—`D01 f` evaluates to $0$ instead of being undefined."
+   ],
+   "doubts": [],
+   "id": "D01",
+   "parts": [
+    {
+     "lean": "noncomputable def D01 (f : ℝ → ℝ) : ℝ :=",
+     "says": "Defines a (noncomputable) real-valued operation $D_{01}$ taking a function $f : \\mathbb{R} \\to \\mathbb{R}$ and returning a real number, given by:"
+    },
+    {
+     "lean": "∫ x in (0 : ℝ)..1, f x",
+     "says": "the Lebesgue interval integral $\\int_0^1 f(x)\\,dx$ over $(0, 1]$ (equivalently $[0, 1]$) with respect to Lebesgue measure, returning $0$ if $f$ is not Lebesgue integrable on $(0, 1]$."
+    }
+   ],
+   "reading": "Given a function $f : \\mathbb{R} \\to \\mathbb{R}$ defined on the entire real line $\\mathbb{R}$, $D_{01}(f)$ is the real number defined as the Lebesgue integral $\\int_0^1 f(x)\\,dx$ over the half-open interval $(0, 1]$ (equivalently over $[0, 1]$ or $(0, 1)$, since endpoints have Lebesgue measure $0$) with respect to Lebesgue measure. Although $f$ is given on all of $\\mathbb{R}$, only its values on $(0, 1]$ (up to sets of Lebesgue measure $0$) affect $D_{01}(f)$. Because Lean's integral is total, if $f$ is not Lebesgue integrable on $(0, 1]$ (i.e., not almost everywhere measurable on $(0, 1]$, or $\\int_0^1 |f(x)|\\,dx = \\infty$), then $D_{01}(f) = 0$."
+  },
+  {
+   "defaults": [],
+   "doubts": [
+    "The parameter $\\varepsilon \\in \\mathbb{R}$ is unconstrained: $\\varepsilon \\le 0$ is permitted (in which case $D_{02,1}$ need not be positive or nonnegative), and for $\\varepsilon > 1$ the type $D_{02}(\\varepsilon)$ is empty because any continuous function with $D_{02,1}(x) \\ge \\varepsilon$ on $[0, 1]$ has $\\int_0^1 D_{02,1}(x)\\,dx \\ge \\varepsilon > 1$.",
+    "Both continuity ($D_{02,2}$) and the lower bound $\\varepsilon \\le D_{02,1}(x)$ ($D_{02,3}$) are imposed for all $x \\in \\mathbb{R}$ rather than only for $x \\in [0, 1]$, even though the integral condition $D_{02,4}$ depends only on $[0, 1]$. For example, $x \\mapsto 2x$ is continuous, has $\\int_0^1 2x\\,dx = 1$, and is $\\ge 0$ on $[0, 1]$, yet fails $D_{02,3}$ for $\\varepsilon = 0$ at $x < 0$."
+   ],
+   "id": "D02",
+   "parts": [
+    {
+     "lean": "structure D02 (ε : ℝ) where",
+     "says": "Defines a structure $D_{02}(\\varepsilon)$, parameterized by an arbitrary real number $\\varepsilon \\in \\mathbb{R}$, consisting of four fields:"
+    },
+    {
+     "lean": "D02_1 : ℝ → ℝ",
+     "says": "Field $D_{02,1}$: a function $D_{02,1} : \\mathbb{R} \\to \\mathbb{R}$ defined on the entire real line $\\mathbb{R}$."
+    },
+    {
+     "lean": "D02_2 : Continuous D02_1",
+     "says": "Field $D_{02,2}$: the condition that $D_{02,1}$ is continuous everywhere on $\\mathbb{R}$."
+    },
+    {
+     "lean": "D02_3 : ∀ x, ε ≤ D02_1 x",
+     "says": "Field $D_{02,3}$: the condition that for every $x \\in \\mathbb{R}$, $\\varepsilon \\le D_{02,1}(x)$."
+    },
+    {
+     "lean": "D02_4 : D01 D02_1 = 1",
+     "says": "Field $D_{02,4}$: the condition that $D_{01}(D_{02,1}) = 1$, i.e., $\\int_0^1 D_{02,1}(x)\\,dx = 1$."
+    }
+   ],
+   "reading": "For any real number $\\varepsilon \\in \\mathbb{R}$, $D_{02}(\\varepsilon)$ is a structure with four fields: (1) a function $D_{02,1} : \\mathbb{R} \\to \\mathbb{R}$ defined on the entire real line $\\mathbb{R}$; (2) the property $D_{02,2}$ that $D_{02,1}$ is continuous everywhere on $\\mathbb{R}$; (3) the property $D_{02,3}$ that for every $x \\in \\mathbb{R}$, $\\varepsilon \\le D_{02,1}(x)$; and (4) the property $D_{02,4}$ that $D_{01}(D_{02,1}) = 1$, i.e., $\\int_0^1 D_{02,1}(x)\\,dx = 1$ with respect to Lebesgue measure. Although $D_{02,4}$ depends only on the values of $D_{02,1}$ on $(0, 1]$ (equivalently $[0, 1]$), $D_{02,1}$ is given on all of $\\mathbb{R}$, and both continuity ($D_{02,2}$) and the lower bound $\\varepsilon \\le D_{02,1}(x)$ ($D_{02,3}$) are required at every $x \\in \\mathbb{R}$. Because $D_{02,1}$ is continuous everywhere on $\\mathbb{R}$, it is automatically Lebesgue integrable on $[0, 1]$, so Lean's default value $0$ for `D01` cannot arise in $D_{02,4}$."
+  },
+  {
+   "defaults": [
+    "`D03` applies `D01` to $x \\mapsto w.D_{02,1}(x)\\,f(x)$ with no measurability or integrability hypothesis on $f$. Whenever $x \\mapsto w.D_{02,1}(x)\\,f(x)$ is not Lebesgue integrable on $(0, 1]$ (equivalently on $[0, 1]$)—which for $\\varepsilon > 0$ is equivalent to $f$ not being Lebesgue integrable on $[0, 1]$, and for $\\varepsilon \\le 0$ occurs whenever the product is not almost everywhere measurable on $(0, 1]$ or $\\int_0^1 |w.D_{02,1}(x)\\,f(x)|\\,dx = \\infty$—`D03 w f` evaluates to Lean's default value $0$ instead of being undefined."
+   ],
+   "doubts": [],
+   "id": "D03",
+   "parts": [
+    {
+     "lean": "noncomputable def D03 {ε : ℝ} (w : D02 ε) (f : ℝ → ℝ) : ℝ :=",
+     "says": "Defines a (noncomputable) real-valued operation $D_{03}$ taking an implicit real number $\\varepsilon \\in \\mathbb{R}$, an element $w$ of $D_{02}(\\varepsilon)$, and a function $f : \\mathbb{R} \\to \\mathbb{R}$, and returning a real number, given by:"
+    },
+    {
+     "lean": "D01 (fun x ↦ w.D02_1 x * f x)",
+     "says": "$D_{01}$ applied to the function $x \\mapsto w.D_{02,1}(x)\\,f(x)$ on $\\mathbb{R}$, i.e., the Lebesgue integral $\\int_0^1 w.D_{02,1}(x)\\,f(x)\\,dx$ over $(0, 1]$ (or $0$ if this product is not Lebesgue integrable on $(0, 1]$)."
+    }
+   ],
+   "reading": "Given an implicit real number $\\varepsilon \\in \\mathbb{R}$, an element $w$ of $D_{02}(\\varepsilon)$ (providing a continuous function $w.D_{02,1} : \\mathbb{R} \\to \\mathbb{R}$ satisfying $\\varepsilon \\le w.D_{02,1}(x)$ for all $x \\in \\mathbb{R}$ and $\\int_0^1 w.D_{02,1}(x)\\,dx = 1$), and a function $f : \\mathbb{R} \\to \\mathbb{R}$ defined on the entire real line $\\mathbb{R}$, $D_{03}(w, f)$ is the real number $D_{01}(x \\mapsto w.D_{02,1}(x)\\,f(x))$, namely the Lebesgue integral $\\int_0^1 w.D_{02,1}(x)\\,f(x)\\,dx$ over $(0, 1]$ (equivalently $[0, 1]$ or $(0, 1)$) with respect to Lebesgue measure. Although both $w.D_{02,1}$ and $f$ are given on all of $\\mathbb{R}$, only their values on $(0, 1]$ (up to sets of Lebesgue measure $0$) matter for $D_{03}(w, f)$. No measurability or integrability hypothesis is imposed on $f$: because $D_{01}$ is total, if the product $x \\mapsto w.D_{02,1}(x)\\,f(x)$ is not Lebesgue integrable on $(0, 1]$ (equivalently $[0, 1]$), then $D_{03}(w, f) = 0$."
+  }
+ ]
+}

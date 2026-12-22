@@ -1,0 +1,39 @@
+{
+ "overall": {
+  "verdict": "faithful with differences",
+  "text": "The definitions agree on the paper's domain, and Lean proves the stated estimate with one important additional hypothesis, ε > 0. This repairs a genuine error in the paper. Its definition allows sign-changing weights, for which the estimate can fail. The formal theorem is therefore a correct but narrower version of Theorem 2.1."
+ },
+ "definitions": {
+  "verdict": "faithful",
+  "text": "The mean, the weight conditions and the weighted mean agree with the paper. In particular, both definitions of a weight allow arbitrary real ε. Lean defines both means for arbitrary real-valued functions, but the theorem retains the paper's continuity hypothesis.",
+  "differences": []
+ },
+ "theorems": {
+  "verdict": "faithful with differences",
+  "text": "The sole theorem has the same conclusion as Theorem 2.1, with a stricter hypothesis on the weight.",
+  "items": [
+   {
+    "id": "WeightedMean.average_bounded",
+    "verdict": "weaker",
+    "text": "Lean requires ε > 0, whereas Theorem 2.1 allows any real ε. All other hypotheses and the conclusion agree."
+   }
+  ]
+ },
+ "restrictions": [
+  {
+   "declarations": [
+    "WeightedMean.average_bounded"
+   ],
+   "lean": "(hε : 0 < ε)",
+   "text": "The weight must have a strictly positive global lower bound. This excludes sign-changing weights and also excludes weights that vanish, even though nonnegativity on [0,1] suffices for the estimate."
+  }
+ ],
+ "generalizations": [],
+ "not_formalized": [],
+ "comments": [
+  "The first inequality in the paper's proof implicitly assumes that w is nonnegative. Take ε = −2, w(x) = 1 + 3 cos(2πx), f(x) = cos(2πx) and C = 1. Then w ≥ −2 globally and m(w) = 1, but the weighted mean is 3/2. This disproves Theorem 2.1 as printed."
+ ],
+ "check_by_hand": [
+  "Check the unrestricted choice of ε in the paper's definition against the positivity hypothesis in `WeightedMean.average_bounded`. The cosine example shows why this changes the validity of the theorem."
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "items": [
+  {
+   "checks": [],
+   "findings": [],
+   "id": "WeightedMean.meanValue",
+   "marks": [
+    {
+     "mark": "D01.1",
+     "verdict": "safe",
+     "why": "In every use relevant to the theorems, the integrand is continuous and hence interval-integrable on [0, 1] with respect to Lebesgue measure: `Weight.mean_one` integrates `w.fn`, which is continuous by `Weight.cont`, and `average_bounded` applies `Weight.average` to `f`, integrating `fun x ↦ w.fn x * f x`, which is continuous by `Weight.cont` and `hf : Continuous f`. Thus the interval integral never falls back to its default value 0 for non-integrability."
+    }
+   ]
+  },
+  {
+   "checks": [],
+   "findings": [],
+   "id": "WeightedMean.Weight",
+   "marks": []
+  },
+  {
+   "checks": [],
+   "findings": [],
+   "id": "WeightedMean.Weight.average",
+   "marks": []
+  },
+  {
+   "checks": [
+    {
+     "kind": "default",
+     "verdict": "safe",
+     "why": "The only operation with a default fallback is the interval integral in `meanValue`. Both `w.fn` (by `Weight.cont`) and `fun x ↦ w.fn x * f x` (by `Weight.cont` and `hf : Continuous f`) are continuous on ℝ and therefore interval-integrable on [0, 1], so no default value can occur."
+    },
+    {
+     "kind": "vacuous",
+     "verdict": "safe",
+     "why": "The hypotheses are jointly satisfiable (e.g., `ε = 1/2`, `w.fn = fun _ ↦ 1` or `fun x ↦ 1/2 + (3/2) * x^2`, `f = fun x ↦ x`, `C = 1`). Although `Weight ε` is empty when `ε > 1`, `ε` is universally quantified over `0 < ε`, and `Weight ε` is non-empty for all `ε ∈ (0, 1]`."
+    },
+    {
+     "kind": "trivial",
+     "verdict": "safe",
+     "why": "The bound `C : ℝ` is universally quantified before the conclusion and can equal `sup_{x ∈ [0, 1]} |f x|`; `w.average f` is genuinely the weighted integral (not forced to 0) and attains `|w.average f| = C` for constant `f = C`."
+    },
+    {
+     "kind": "quantifiers",
+     "verdict": "safe",
+     "why": "All parameters (`ε`, `w`, `f`, `C`) are universally quantified in the expected order, `hC` states a uniform bound `∀ x ∈ Icc (0 : ℝ) 1, |f x| ≤ C` independent of `x`, and `Weight.lower` quantifies `x` inside `Weight ε`."
+    },
+    {
+     "kind": "degenerate",
+     "verdict": "safe",
+     "why": "The integration and bounding domain is `[0, 1]`, which is non-degenerate of Lebesgue measure 1, and `hε : 0 < ε` excludes non-positive weights."
+    },
+    {
+     "kind": "arithmetic",
+     "verdict": "safe",
+     "why": "All numbers, endpoints `(0 : ℝ)..1` and `Icc (0 : ℝ) 1`, and operations (`*`, `|·|`, `≤`) are on `ℝ`, with no natural-number subtraction, integer division, or coercion-order issues."
+    },
+    {
+     "kind": "precedence",
+     "verdict": "safe",
+     "why": "Every expression (`∫ x in (0 : ℝ)..1, f x`, `meanValue (fun x ↦ w.fn x * f x)`, `∀ x ∈ Icc (0 : ℝ) 1, |f x| ≤ C`, `|w.average f| ≤ C`) parses with the intended grouping."
+    },
+    {
+     "kind": "types",
+     "verdict": "safe",
+     "why": "Functions are `ℝ → ℝ` with the standard topology (`Continuous`), standard Lebesgue measure (`volume` in `intervalIntegral`), and standard real absolute value (`|·|`)."
+    },
+    {
+     "kind": "domain",
+     "verdict": "safe",
+     "why": "The interval integral over `(0 : ℝ)..1` integrates over `Ioc 0 1`, which agrees with `Icc 0 1` up to measure-zero endpoints; `hC` bounds `f` on `Icc 0 1`, which is exactly the domain affecting `w.average f`, and values of `f` outside `[0, 1]` do not affect the integral."
+    },
+    {
+     "kind": "assumed",
+     "verdict": "safe",
+     "why": "Every hypothesis and structure field (`hε`, `w.cont`, `w.lower`, `w.mean_one`, `hf`, `hC`) is standard and genuinely used to establish integrability, non-negativity of `w.fn`, normalization, and the pointwise bound; none smuggles in the conclusion and there are no axioms."
+    },
+    {
+     "kind": "names",
+     "verdict": "safe",
+     "why": "Only `Set` is opened, no Mathlib names or notations are shadowed, there are no auto-implicit variables, and no local instances alter meanings."
+    },
+    {
+     "kind": "comment",
+     "verdict": "safe",
+     "why": "The comments match the definitions and theorem: `meanValue` is the integral over `[0, 1]` (length 1, hence the mean), `Weight` encodes a continuous function bounded below by `ε` with mean 1, `Weight.average` is the weighted mean, and `average_bounded` states that `|w.average f| ≤ C` whenever `|f| ≤ C` on `[0, 1]`."
+    }
+   ],
+   "findings": [],
+   "id": "WeightedMean.average_bounded",
+   "marks": []
+  }
+ ]
+}

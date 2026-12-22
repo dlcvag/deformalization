@@ -1,0 +1,40 @@
+{
+ "overall": {
+  "verdict": "faithful with differences",
+  "text": "The definitions of the mean, of a weight and of the weighted mean match the paper exactly, and the theorem has the paper's hypotheses and conclusion, with one more hypothesis, 0 < ε. With that hypothesis the Lean theorem is weaker than the paper's Theorem 2.1 as written. But the paper's statement, which allows any real ε, is false for ε < 0, and the hypothesis turns it into a correct statement. The cost is that the true case ε = 0, where w ≥ 0, is no longer covered."
+ },
+ "definitions": {
+  "verdict": "faithful",
+  "text": "`meanValue` is the integral of f over [0,1], as in eq:mean. `Weight` has exactly the paper's three conditions: w continuous on ℝ, w ≥ ε everywhere, m(w) = 1, for any real ε. `Weight.average` is m(wf). The Lean also gives a value of the mean for functions that are not continuous, but no theorem uses it.",
+  "differences": []
+ },
+ "theorems": {
+  "verdict": "faithful with differences",
+  "text": "There is one theorem, Theorem 2.1. It is weaker than the paper's statement because of the added hypothesis 0 < ε, and that hypothesis is what makes it true.",
+  "items": [
+   {
+    "id": "WeightedMean.average_bounded",
+    "verdict": "weaker",
+    "text": "This is Theorem 2.1 with the extra hypothesis 0 < ε, so the paper's statement implies the Lean one but not the other way round. The paper's version is false for ε < 0. The Lean version is correct, but it leaves out ε = 0, a case that is also true."
+   }
+  ]
+ },
+ "restrictions": [
+  {
+   "declarations": [
+    "WeightedMean.average_bounded"
+   ],
+   "lean": "(hε : 0 < ε)",
+   "text": "The paper's Theorem 2.1 lets ε be any real number, and the Lean assumes ε > 0. This repairs a false statement, but it asks for more than the proof needs: ε ≥ 0, that is w ≥ 0, is enough. So weights that touch zero are not covered."
+  }
+ ],
+ "generalizations": [],
+ "not_formalized": [],
+ "comments": [
+  "The paper's Theorem 2.1 is false as stated, because Definition 2.1 allows any real ε. Take w(x) = 6x − 2 on [0,1], constant outside it. It is continuous, w ≥ −2 and m(w) = 1, and ∫₀¹ |w| = 5/3. A continuous f with |f| ≤ 1 that is close to the sign of w gives m_w(f) close to 5/3, which is more than 1. The step that fails is |m(wf)| ≤ ∫ w|f|, which needs w ≥ 0."
+ ],
+ "check_by_hand": [
+  "Decide whether the paper meant ε ≥ 0 or ε > 0. If it meant ε ≥ 0, the Lean hypothesis 0 < ε is stricter than the intended theorem, and it could be relaxed to 0 ≤ ε.",
+  "Check the counterexample for ε < 0: w(x) = 6x − 2 on [0,1] has mean 1 and ∫₀¹ |w| = 5/3, which is more than 1."
+ ]
+}

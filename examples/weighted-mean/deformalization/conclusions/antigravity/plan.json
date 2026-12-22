@@ -1,0 +1,18 @@
+{
+ "rounds": [
+  {
+   "name": "conclusion-1",
+   "key": "c976aa854290a94c8faedeeb18a346bd6cb10ae8c2690d58def76eb41ec55998"
+  }
+ ],
+ "challenge": "/-\nThe challenge of an invented paper, \"Weighted means of bounded functions\".\n-/\nimport Mathlib\n\n/-! # Weighted means of bounded functions -/\n\nnamespace WeightedMean\n\nopen Set\n\n/-! ## Weights -/\n\n/-- The mean of a function over `[0, 1]` (`eq:mean`). -/\nnoncomputable def meanValue (f : ℝ → ℝ) : ℝ := ∫ x in (0 : ℝ)..1, f x\n\n/-- A weight: a continuous function, bounded below by `ε`, of mean one (`def:weight`). -/\nstructure Weight (ε : ℝ) where\n  fn : ℝ → ℝ\n  cont : Continuous fn\n  lower : ∀ x, ε ≤ fn x\n  mean_one : meanValue fn = 1\n\n/-- The weighted mean of a function (`def:weight`). -/\nnoncomputable def Weight.average {ε : ℝ} (w : Weight ε) (f : ℝ → ℝ) : ℝ :=\n  meanValue (fun x ↦ w.fn x * f x)\n\n/-! ## The estimate -/\n\n/-- **Theorem 2.1** (`thm:bounded`). A weighted mean of a bounded function has the same bound. -/\ntheorem average_bounded {ε : ℝ} (hε : 0 < ε) (w : Weight ε) (f : ℝ → ℝ) (C : ℝ)\n    (hf : Continuous f) (hC : ∀ x ∈ Icc (0 : ℝ) 1, |f x| ≤ C) :\n    |w.average f| ≤ C := by\n  sorry\n\nend WeightedMean\n",
+ "theorems": [
+  "WeightedMean.average_bounded"
+ ],
+ "names": [
+  "WeightedMean.meanValue",
+  "WeightedMean.Weight",
+  "WeightedMean.Weight.average",
+  "WeightedMean.average_bounded"
+ ]
+}

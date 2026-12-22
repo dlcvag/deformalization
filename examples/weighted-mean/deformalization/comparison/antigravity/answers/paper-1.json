@@ -1,0 +1,36 @@
+{
+ "items": [
+  {
+   "claims": [],
+   "id": "WeightedMean.meanValue",
+   "verdict": "same",
+   "why": "Both define the integral $\\int_0^1 f(x)\\,dx$ over $[0,1]$. Although Lean accepts any function $f\\colon\\mathbb{R}\\to\\mathbb{R}$ whereas the paper restricts to continuous $f$, the two agree for all continuous functions and the non-integrable default convention is already covered in the document."
+  },
+  {
+   "claims": [],
+   "id": "WeightedMean.Weight",
+   "verdict": "same",
+   "why": "The structure matches Definition `def:weight` exactly: given any $\\varepsilon\\in\\mathbb{R}$ (with no sign restriction), a weight is a continuous function $w\\colon\\mathbb{R}\\to\\mathbb{R}$ satisfying $w(x)\\ge\\varepsilon$ for all $x\\in\\mathbb{R}$ and $m(w)=1$."
+  },
+  {
+   "claims": [],
+   "id": "WeightedMean.Weight.average",
+   "verdict": "same",
+   "why": "This defines $m_w(f)=m(wf)=\\int_0^1 w(x)f(x)\\,dx$, matching the weighted mean in Definition `def:weight` on continuous functions, with the total-function integral convention already stated in the document."
+  },
+  {
+   "claims": [
+    {
+     "correction": "Add the hypothesis $\\varepsilon > 0$ to Theorem `thm:bounded`: \"Let $\\varepsilon>0$, let $w$ be a weight, and let $f\\colon\\R\\to\\R$ be continuous with $|f|\\le C$ on $[0,1]$. Then $|m_w(f)|\\le C$.\" (Note that the paper's proof only requires $\\varepsilon\\ge 0$, whereas matching Lean requires $\\varepsilon>0$.)",
+     "lean": "theorem average_bounded {ε : ℝ} (hε : 0 < ε) (w : Weight ε) (f : ℝ → ℝ) (C : ℝ)\n    (hf : Continuous f) (hC : ∀ x ∈ Icc (0 : ℝ) 1, |f x| ≤ C) :\n    |w.average f| ≤ C",
+     "problem": "Lean adds the extra hypothesis `0 < ε`, which is missing from both Definition `def:weight` and Theorem `thm:bounded` in the paper. Consequently, Lean's statement is strictly weaker than the paper's stated theorem. In fact, without a nonnegativity hypothesis the paper's theorem (and the step $|m_w(f)|\\le\\int_0^1 w|f|\\,dx$ in its proof) is false: taking $\\varepsilon=-2$, $w(x)=1+3\\cos(2\\pi x)$ (continuous on $\\mathbb{R}$, $w\\ge -2$, $m(w)=1$), $f(x)=\\cos(2\\pi x)$, and $C=1$ satisfies $|f|\\le 1$ on $[0,1]$ but gives $m_w(f)=\\frac{3}{2}>1$. Moreover, Lean's strict condition $\\varepsilon>0$ also excludes the $\\varepsilon=0$ case where the paper's theorem and proof do hold (for example, $w(x)=1+\\cos(2\\pi x)$ has $\\inf w = 0$ and $m(w)=1$).",
+     "severity": "error",
+     "text": "\\begin{theorem}\\label{thm:bounded}\nLet $w$ be a weight, and let $f\\colon\\R\\to\\R$ be continuous with $|f|\\le C$ on $[0,1]$. Then\n\\begin{equation}\\label{eq:bound}\n  |m_w(f)|\\le C .\n\\end{equation}\n\\end{theorem}"
+    }
+   ],
+   "id": "WeightedMean.average_bounded",
+   "verdict": "weaker",
+   "why": "The Lean theorem adds the extra hypothesis $\\varepsilon>0$ that is absent from Theorem `thm:bounded` and Definition `def:weight`, making the Lean statement strictly weaker than what the paper states (though the paper's unrestricted statement is false for $\\varepsilon<0$)."
+  }
+ ]
+}

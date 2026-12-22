@@ -1,0 +1,48 @@
+{
+ "items": [
+  {
+   "defaults": [],
+   "doubts": [],
+   "id": "D04",
+   "parts": [
+    {
+     "lean": "theorem D04",
+     "says": "States a theorem named `D04`."
+    },
+    {
+     "lean": "{ε : ℝ}",
+     "says": "For any real number $\\varepsilon \\in \\mathbb{R}$ (an implicit argument),"
+    },
+    {
+     "lean": "(hε : 0 < ε)",
+     "says": "assuming $0 < \\varepsilon$,"
+    },
+    {
+     "lean": "(w : Weight ε)",
+     "says": "for any `Weight` $w$ for $\\varepsilon$ (a function $g : \\mathbb{R} \\to \\mathbb{R}$ defined and continuous everywhere on $\\mathbb{R}$ with $\\varepsilon \\le g(x)$ for all $x \\in \\mathbb{R}$ and Lebesgue integral $\\int_0^1 g(x)\\,dx = 1$),"
+    },
+    {
+     "lean": "(f : ℝ → ℝ) (C : ℝ)",
+     "says": "for any function $f : \\mathbb{R} \\to \\mathbb{R}$ defined on the entire real line $\\mathbb{R}$ and any real number $C \\in \\mathbb{R}$,"
+    },
+    {
+     "lean": "(hf : Continuous f)",
+     "says": "assuming $f$ is continuous everywhere on $\\mathbb{R}$,"
+    },
+    {
+     "lean": "(hC : ∀ x ∈ Icc (0 : ℝ) 1, |f x| ≤ C)",
+     "says": "and assuming that $|f(x)| \\le C$ for every $x$ in the closed interval $[0, 1]$:"
+    },
+    {
+     "lean": ": |w.average f| ≤ C",
+     "says": "the conclusion is that the absolute value of `w.average f` (the Lebesgue integral $\\int_0^1 g(x)\\,f(x)\\,dx$ over $(0, 1]$, equivalently $[0, 1]$) is at most $C$."
+    },
+    {
+     "lean": ":= by sorry",
+     "says": "The proof is omitted (placeholder `sorry`)."
+    }
+   ],
+   "reading": "For every real number $\\varepsilon \\in \\mathbb{R}$ with $0 < \\varepsilon$, every element $w$ of `Weight ε`—that is, every function $g : \\mathbb{R} \\to \\mathbb{R}$ defined on the entire real line $\\mathbb{R}$ that is continuous everywhere on $\\mathbb{R}$, satisfies $\\varepsilon \\le g(x)$ for every $x \\in \\mathbb{R}$, and satisfies the Lebesgue integral condition $\\int_0^1 g(x)\\,dx = 1$ over $(0, 1]$ (equivalently $[0, 1]$ or $(0, 1)$) with respect to Lebesgue measure—every function $f : \\mathbb{R} \\to \\mathbb{R}$ defined on the entire real line $\\mathbb{R}$, and every real number $C \\in \\mathbb{R}$, if $f$ is continuous everywhere on $\\mathbb{R}$ and $|f(x)| \\le C$ for every $x$ in the closed interval $[0, 1]$, then $\\left|\\int_0^1 g(x)\\,f(x)\\,dx\\right| \\le C$, where $\\int_0^1 g(x)\\,f(x)\\,dx$ is `w.average f`, the Lebesgue integral of $x \\mapsto g(x)\\,f(x)$ over $(0, 1]$ (equivalently $[0, 1]$ or $(0, 1)$) with respect to Lebesgue measure. Both $g$ and $f$ are given on all of $\\mathbb{R}$—and continuity of both $g$ and $f$, as well as the lower bound $\\varepsilon \\le g(x)$, is assumed at every $x \\in \\mathbb{R}$—even though the integrals depend only on their values on $(0, 1]$ (up to sets of Lebesgue measure $0$) and the bound $|f(x)| \\le C$ is assumed only on the closed interval $[0, 1]$. Although Lean's Lebesgue integral defaults to $0$ for non-integrable functions, the continuity of $g$ and $f$ on $\\mathbb{R}$ guarantees that both $g$ and $x \\mapsto g(x)\\,f(x)$ are continuous on $[0, 1]$ and hence Lebesgue integrable on $(0, 1]$, so that default cannot arise here."
+  }
+ ]
+}

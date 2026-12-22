@@ -1,0 +1,10 @@
+{
+ "items": [
+  {
+   "id": "WeightedMean.average_bounded",
+   "verdict": "agrees",
+   "why": "The human reading states the same hypotheses as the code: ε>0, w a Weight ε, f continuous on ℝ, and |f(x)| ≤ C on the closed interval [0,1]. It also states the same conclusion, |∫₀¹ w f| ≤ C. Its remark that ε ≥ 0 would be enough, with Lean leaving out ε = 0, is correct: for ε = 0 we still have w ≥ 0 and ∫₀¹ w = 1, so |∫ w f| ≤ ∫ w|f| ≤ C. (My earlier reading said that without ε>0 the weight w could be negative. That is only true for ε<0, but the error was in my reading, not the human one.)",
+   "claims": []
+  }
+ ]
+}

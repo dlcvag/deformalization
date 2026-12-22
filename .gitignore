@@ -1,0 +1,6 @@
+__pycache__/
+.DS_Store
+/FUTURE.md
+# The programs' logs name folders and sessions of the computer that ran them.
+/examples/**/logs/
+/examples/**/build/

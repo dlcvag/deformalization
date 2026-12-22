@@ -1,0 +1,10 @@
+{
+ "items": [
+  {
+   "claims": [],
+   "id": "WeightedMean.Weight.average",
+   "verdict": "same",
+   "why": "`Weight.average` defines `meanValue (fun x ↦ w.fn x * f x)` for any `w : Weight ε`, which matches the paper's $m_w(f) = m(wf)$ in lines 20--23 for all continuous $f\\colon\\mathbb{R}\\to\\mathbb{R}$. The broader domain `f : ℝ → ℝ` in Lean and the default value of non-integrable integrals are already accurately noted in the note and the document's conventions."
+  }
+ ]
+}

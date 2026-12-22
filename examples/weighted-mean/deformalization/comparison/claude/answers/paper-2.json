@@ -1,0 +1,10 @@
+{
+ "items": [
+  {
+   "id": "WeightedMean.Weight.average",
+   "verdict": "same",
+   "why": "The Lean definition is `meanValue (fun x ↦ w.fn x * f x)`, which is ∫₀¹ w(x) f(x) dx. That is exactly the paper's m_w(f) = m(wf) from line 22. The paper defines m only for continuous functions, and for continuous f the product wf is continuous, so on the paper's domain the two agree; the note already says this.",
+   "claims": []
+  }
+ ]
+}

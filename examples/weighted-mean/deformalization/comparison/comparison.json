@@ -1,0 +1,303 @@
+{
+ "settled_by": "Claude (claude-opus-5-6)",
+ "verdicts": {
+  "lean": {
+   "WeightedMean.meanValue": {
+    "antigravity": {
+     "verdict": "agrees",
+     "why": "The human reading accurately states the domain (all functions ℝ → ℝ with no regularity assumption), the definition as the Lebesgue integral over [0, 1] (equivalent to (0, 1] up to a null set), and Lean's default value of 0 when f is not integrable on [0, 1].",
+     "key": "566fbfee0ded770a83c106c301ac9179ecb59b74457584f48f3a218182d9e9fc",
+     "reader": "Antigravity",
+     "model": "gemini-4-neon-high",
+     "date": "2026-12-22T09:52:46"
+    },
+    "claude": {
+     "verdict": "agrees",
+     "why": "The reading gives m(f)=∫₀¹ f with Lebesgue measure, puts no hypothesis on f and gives the value 0 for non-integrable f, which is exactly the code.",
+     "key": "566fbfee0ded770a83c106c301ac9179ecb59b74457584f48f3a218182d9e9fc",
+     "reader": "Claude",
+     "model": "claude-opus-5-5",
+     "date": "2026-12-22T09:52:46"
+    },
+    "codex": {
+     "verdict": "agrees",
+     "why": "The definition accepts every real-valued function on ℝ and uses the stated Lebesgue integral with the correct default. Including the endpoint 0 changes neither integrability nor the integral, since a singleton has measure zero.",
+     "key": "566fbfee0ded770a83c106c301ac9179ecb59b74457584f48f3a218182d9e9fc",
+     "reader": "Codex",
+     "model": "gpt-6.3-astra",
+     "date": "2026-12-22T09:52:46"
+    }
+   },
+   "WeightedMean.Weight": {
+    "antigravity": {
+     "verdict": "agrees",
+     "why": "The human reading matches all parameters and fields of the structure: an unconstrained real parameter ε, a function w : ℝ → ℝ continuous on all of ℝ, the global lower bound w(x) ≥ ε for all x ∈ ℝ, and meanValue w = 1, along with accurate remarks on negative ε and emptiness for ε > 1.",
+     "key": "79bcaf528a98c2de275e4588195997d08ce26c1d21a1e78e5af9975a8682bbba",
+     "reader": "Antigravity",
+     "model": "gemini-4-neon-high",
+     "date": "2026-12-22T09:52:46"
+    },
+    "claude": {
+     "verdict": "agrees",
+     "why": "The reading lists the three fields correctly: continuity on ℝ, w ≥ ε on all of ℝ, and meanValue w = 1. Its remarks about the sign of ε and about the empty case ε > 1 are correct.",
+     "key": "79bcaf528a98c2de275e4588195997d08ce26c1d21a1e78e5af9975a8682bbba",
+     "reader": "Claude",
+     "model": "claude-opus-5-5",
+     "date": "2026-12-22T09:52:46"
+    },
+    "codex": {
+     "verdict": "agrees",
+     "why": "The reading captures global continuity, the global lower bound, and normalization, with no sign restriction on ε. The additional observations about possible negative values and nonexistence for ε > 1 are correct.",
+     "key": "79bcaf528a98c2de275e4588195997d08ce26c1d21a1e78e5af9975a8682bbba",
+     "reader": "Codex",
+     "model": "gpt-6.3-astra",
+     "date": "2026-12-22T09:52:46"
+    }
+   },
+   "WeightedMean.Weight.average": {
+    "antigravity": {
+     "verdict": "agrees",
+     "why": "The human reading accurately describes Weight.average as m(wf) = ∫_0^1 w(x)f(x) dx for any weight w (with arbitrary ε ∈ ℝ) and any function f : ℝ → ℝ, including Lean's default value of 0 when wf is not integrable on [0, 1].",
+     "key": "912d7e87c57ff65897e51a7af5641a15d017fa80e1e78aa4f46d88a397747ba6",
+     "reader": "Antigravity",
+     "model": "gemini-4-neon-high",
+     "date": "2026-12-22T09:52:46"
+    },
+    "claude": {
+     "verdict": "agrees",
+     "why": "The code defines the average as meanValue of x ↦ w(x) f(x), so it is ∫₀¹ w f with the value 0 when wf is not integrable, as the reading says.",
+     "key": "912d7e87c57ff65897e51a7af5641a15d017fa80e1e78aa4f46d88a397747ba6",
+     "reader": "Claude",
+     "model": "claude-opus-5-5",
+     "date": "2026-12-22T09:52:46"
+    },
+    "codex": {
+     "verdict": "agrees",
+     "why": "The definition applies meanValue to the pointwise product of the weight and an arbitrary function, with no additional restriction on ε or f. The stated nonintegrability convention is correct.",
+     "key": "912d7e87c57ff65897e51a7af5641a15d017fa80e1e78aa4f46d88a397747ba6",
+     "reader": "Codex",
+     "model": "gpt-6.3-astra",
+     "date": "2026-12-22T09:52:46"
+    }
+   },
+   "WeightedMean.average_bounded": {
+    "antigravity": {
+     "verdict": "agrees",
+     "why": "The human reading accurately captures all hypotheses, quantifiers, domains, inequalities, and the conclusion of the Lean theorem: ε > 0, w : Weight ε, continuous f : ℝ → ℝ, C ∈ ℝ with |f(x)| ≤ C on [0, 1], and |w.average f| ≤ C. Its additional remarks on integrability and on the strictness of 0 < ε are also mathematically accurate.",
+     "key": "b99cf12f94f7f4018c8c0cc00ffd6a7a3771473f5094f4758629eb6306de8ee3",
+     "reader": "Antigravity",
+     "model": "gemini-4-neon-high",
+     "date": "2026-12-22T09:54:36"
+    },
+    "claude": {
+     "verdict": "agrees",
+     "why": "The human reading states the same hypotheses as the code: ε>0, w a Weight ε, f continuous on ℝ, and |f(x)| ≤ C on the closed interval [0,1]. It also states the same conclusion, |∫₀¹ w f| ≤ C. Its remark that ε ≥ 0 would be enough, with Lean leaving out ε = 0, is correct: for ε = 0 we still have w ≥ 0 and ∫₀¹ w = 1, so |∫ w f| ≤ ∫ w|f| ≤ C. (My earlier reading said that without ε>0 the weight w could be negative. That is only true for ε<0, but the error was in my reading, not the human one.)",
+     "key": "b99cf12f94f7f4018c8c0cc00ffd6a7a3771473f5094f4758629eb6306de8ee3",
+     "reader": "Claude",
+     "model": "claude-opus-5-5",
+     "date": "2026-12-22T09:54:36"
+    },
+    "codex": {
+     "verdict": "agrees",
+     "why": "The reading matches all hypotheses and the conclusion, including global continuity, the bound on the closed interval [0,1], and the strict condition ε > 0. The additional observation that ε ≥ 0 would suffice is mathematically correct and clearly distinguished from the Lean statement.",
+     "key": "b99cf12f94f7f4018c8c0cc00ffd6a7a3771473f5094f4758629eb6306de8ee3",
+     "reader": "Codex",
+     "model": "gpt-6.3-astra",
+     "date": "2026-12-22T09:54:36"
+    }
+   }
+  },
+  "paper": {
+   "WeightedMean.meanValue": {
+    "antigravity": {
+     "verdict": "same",
+     "why": "Both define the integral $\\int_0^1 f(x)\\,dx$ over $[0,1]$. Although Lean accepts any function $f\\colon\\mathbb{R}\\to\\mathbb{R}$ whereas the paper restricts to continuous $f$, the two agree for all continuous functions and the non-integrable default convention is already covered in the document.",
+     "key": "9cf488221d23d7f3dc258007553acb53eca186f945d2495950539fc9f72f09f8",
+     "reader": "Antigravity",
+     "model": "gemini-4-neon-high",
+     "date": "2026-12-22T09:52:46"
+    },
+    "claude": {
+     "verdict": "same",
+     "why": "The Lean definition is ∫₀¹ f, as in eq:mean. The paper defines m(f) only for continuous f, and for those the Lean value is the same; the Lean also gives a value for other f, which the paper never uses.",
+     "key": "9cf488221d23d7f3dc258007553acb53eca186f945d2495950539fc9f72f09f8",
+     "reader": "Claude",
+     "model": "claude-opus-5-5",
+     "date": "2026-12-22T09:52:46"
+    },
+    "codex": {
+     "verdict": "same",
+     "why": "Both definitions give the integral over [0,1] for every continuous real-valued function on ℝ. The note correctly identifies the difference in their domains.",
+     "key": "9cf488221d23d7f3dc258007553acb53eca186f945d2495950539fc9f72f09f8",
+     "reader": "Codex",
+     "model": "gpt-6.3-astra",
+     "date": "2026-12-22T09:52:46"
+    }
+   },
+   "WeightedMean.Weight": {
+    "antigravity": {
+     "verdict": "same",
+     "why": "The structure matches Definition `def:weight` exactly: given any $\\varepsilon\\in\\mathbb{R}$ (with no sign restriction), a weight is a continuous function $w\\colon\\mathbb{R}\\to\\mathbb{R}$ satisfying $w(x)\\ge\\varepsilon$ for all $x\\in\\mathbb{R}$ and $m(w)=1$.",
+     "key": "3b57803f2428670ba343e6fdcc9ffc0120bcd6c6733ecc84b15a7ca15c15dcb7",
+     "reader": "Antigravity",
+     "model": "gemini-4-neon-high",
+     "date": "2026-12-22T09:52:46"
+    },
+    "claude": {
+     "verdict": "same",
+     "why": "The fields match the paper: w is continuous on ℝ, w ≥ ε everywhere and m(w) = 1, with ε any real number, as in 'Let ε∈ℝ'.",
+     "key": "3b57803f2428670ba343e6fdcc9ffc0120bcd6c6733ecc84b15a7ca15c15dcb7",
+     "reader": "Claude",
+     "model": "claude-opus-5-5",
+     "date": "2026-12-22T09:52:46"
+    },
+    "codex": {
+     "verdict": "same",
+     "why": "Both require global continuity, a global lower bound ε and mean one. Neither definition requires ε to be positive.",
+     "key": "3b57803f2428670ba343e6fdcc9ffc0120bcd6c6733ecc84b15a7ca15c15dcb7",
+     "reader": "Codex",
+     "model": "gpt-6.3-astra",
+     "date": "2026-12-22T09:52:46"
+    }
+   },
+   "WeightedMean.Weight.average": {
+    "antigravity": {
+     "verdict": "same",
+     "why": "`Weight.average` defines `meanValue (fun x ↦ w.fn x * f x)` for any `w : Weight ε`, which matches the paper's $m_w(f) = m(wf)$ in lines 20--23 for all continuous $f\\colon\\mathbb{R}\\to\\mathbb{R}$. The broader domain `f : ℝ → ℝ` in Lean and the default value of non-integrable integrals are already accurately noted in the note and the document's conventions.",
+     "key": "c0d64f6c3f564249cb883ddb191d378ec64e0fd20e89954472ad1a19390845c6",
+     "reader": "Antigravity",
+     "model": "gemini-4-neon-high",
+     "date": "2026-12-22T09:54:36"
+    },
+    "claude": {
+     "verdict": "same",
+     "why": "The Lean definition is `meanValue (fun x ↦ w.fn x * f x)`, which is ∫₀¹ w(x) f(x) dx. That is exactly the paper's m_w(f) = m(wf) from line 22. The paper defines m only for continuous functions, and for continuous f the product wf is continuous, so on the paper's domain the two agree; the note already says this.",
+     "key": "c0d64f6c3f564249cb883ddb191d378ec64e0fd20e89954472ad1a19390845c6",
+     "reader": "Claude",
+     "model": "claude-opus-5-5",
+     "date": "2026-12-22T09:54:36"
+    },
+    "codex": {
+     "verdict": "same",
+     "why": "Both define the weighted mean as the integral of wf over [0,1]. The quoted lines are correct, and the note accurately accounts for the continuity convention on line 15.",
+     "key": "c0d64f6c3f564249cb883ddb191d378ec64e0fd20e89954472ad1a19390845c6",
+     "reader": "Codex",
+     "model": "gpt-6.3-astra",
+     "date": "2026-12-22T09:54:36"
+    }
+   },
+   "WeightedMean.average_bounded": {
+    "antigravity": {
+     "verdict": "weaker",
+     "why": "The Lean theorem adds the extra hypothesis $\\varepsilon>0$ that is absent from Theorem `thm:bounded` and Definition `def:weight`, making the Lean statement strictly weaker than what the paper states (though the paper's unrestricted statement is false for $\\varepsilon<0$).",
+     "key": "7ef2a4a08c4245f60476c178d25d73a9819e18415bbcb69df0513916802f870f",
+     "reader": "Antigravity",
+     "model": "gemini-4-neon-high",
+     "date": "2026-12-22T09:52:46"
+    },
+    "claude": {
+     "verdict": "weaker",
+     "why": "The Lean adds the hypothesis 0 < ε, which the paper's theorem doesn't have, so the paper's statement implies the Lean one. The converse fails: the paper's statement, which allows any ε ∈ ℝ, is false when ε < 0, and the hypothesis also leaves out the true case ε = 0.",
+     "key": "7ef2a4a08c4245f60476c178d25d73a9819e18415bbcb69df0513916802f870f",
+     "reader": "Claude",
+     "model": "claude-opus-5-5",
+     "date": "2026-12-22T09:52:46"
+    },
+    "codex": {
+     "verdict": "weaker",
+     "why": "Lean requires ε > 0, whereas the paper allows arbitrary real ε. The paper's estimate can fail for sign-changing weights, as the note correctly observes.",
+     "key": "7ef2a4a08c4245f60476c178d25d73a9819e18415bbcb69df0513916802f870f",
+     "reader": "Codex",
+     "model": "gpt-6.3-astra",
+     "date": "2026-12-22T09:52:46"
+    }
+   }
+  }
+ },
+ "claims": [
+  {
+   "task": "paper",
+   "declaration": "WeightedMean.average_bounded",
+   "reader": "antigravity",
+   "key": "7ef2a4a08c4245f60476c178d25d73a9819e18415bbcb69df0513916802f870f",
+   "correction": "Add the hypothesis $\\varepsilon > 0$ to Theorem `thm:bounded`: \"Let $\\varepsilon>0$, let $w$ be a weight, and let $f\\colon\\R\\to\\R$ be continuous with $|f|\\le C$ on $[0,1]$. Then $|m_w(f)|\\le C$.\" (Note that the paper's proof only requires $\\varepsilon\\ge 0$, whereas matching Lean requires $\\varepsilon>0$.)",
+   "lean": "theorem average_bounded {ε : ℝ} (hε : 0 < ε) (w : Weight ε) (f : ℝ → ℝ) (C : ℝ)\n    (hf : Continuous f) (hC : ∀ x ∈ Icc (0 : ℝ) 1, |f x| ≤ C) :\n    |w.average f| ≤ C",
+   "problem": "Lean adds the extra hypothesis `0 < ε`, which is missing from both Definition `def:weight` and Theorem `thm:bounded` in the paper. Consequently, Lean's statement is strictly weaker than the paper's stated theorem. In fact, without a nonnegativity hypothesis the paper's theorem (and the step $|m_w(f)|\\le\\int_0^1 w|f|\\,dx$ in its proof) is false: taking $\\varepsilon=-2$, $w(x)=1+3\\cos(2\\pi x)$ (continuous on $\\mathbb{R}$, $w\\ge -2$, $m(w)=1$), $f(x)=\\cos(2\\pi x)$, and $C=1$ satisfies $|f|\\le 1$ on $[0,1]$ but gives $m_w(f)=\\frac{3}{2}>1$. Moreover, Lean's strict condition $\\varepsilon>0$ also excludes the $\\varepsilon=0$ case where the paper's theorem and proof do hold (for example, $w(x)=1+\\cos(2\\pi x)$ has $\\inf w = 0$ and $m(w)=1$).",
+   "severity": "error",
+   "text": "\\begin{theorem}\\label{thm:bounded}\nLet $w$ be a weight, and let $f\\colon\\R\\to\\R$ be continuous with $|f|\\le C$ on $[0,1]$. Then\n\\begin{equation}\\label{eq:bound}\n  |m_w(f)|\\le C .\n\\end{equation}\n\\end{theorem}",
+   "status": "confirmed",
+   "reason": "The paper's Theorem 2.1 is false as stated: for ε < 0 a weight can be negative. With w(x) = 12x − 5 on [0,1], extended by constants, f(x) = 2x − 1 and C = 1, the mean of w is 1 and the weighted mean of f is 2. The paper needs a hypothesis: ε > 0, as in the Lean, or only ε ≥ 0.",
+   "id": "C001"
+  },
+  {
+   "task": "paper",
+   "declaration": "WeightedMean.average_bounded",
+   "reader": "claude",
+   "key": "7ef2a4a08c4245f60476c178d25d73a9819e18415bbcb69df0513916802f870f",
+   "severity": "error",
+   "lean": "(hε : 0 < ε)",
+   "text": "Let $w$ be a weight, and let $f\\colon\\R\\to\\R$ be continuous with $|f|\\le C$ on $[0,1]$. Then",
+   "problem": "The paper's theorem puts no condition on ε (def:weight says 'Let ε∈ℝ'), and the Lean assumes ε > 0. For ε < 0 the paper's claim is false. Take w equal to 1+3(2x−1) on [0,1] and constant outside it. Then w is continuous, w ≥ −2 and m(w) = 1, but w < 0 on part of [0,1]. A continuous f with |f| ≤ 1 that is close to sign(w) gives m_w(f) close to ∫₀¹|w| = 5/3 > 1. The step in the paper's proof that fails is $|m(wf)| \\le \\int_0^1 w|f|$, which needs w ≥ 0. The Lean hypothesis fixes this, but it asks for more than the proof needs: ε ≥ 0 is enough, and with 0 < ε the case ε = 0 is left out.",
+   "correction": "The theorem should assume that the weight is nonnegative, i.e. ε ≥ 0, for example by writing 'Let w be a weight with ε ≥ 0' (or with ε > 0, as in the Lean). Without this the statement is false.",
+   "status": "confirmed",
+   "reason": "The paper's Theorem 2.1 is false as stated: for ε < 0 a weight can be negative. With w(x) = 12x − 5 on [0,1], extended by constants, f(x) = 2x − 1 and C = 1, the mean of w is 1 and the weighted mean of f is 2. The paper needs a hypothesis: ε > 0, as in the Lean, or only ε ≥ 0.",
+   "id": "C002"
+  },
+  {
+   "task": "paper",
+   "declaration": "WeightedMean.average_bounded",
+   "reader": "codex",
+   "key": "7ef2a4a08c4245f60476c178d25d73a9819e18415bbcb69df0513916802f870f",
+   "severity": "error",
+   "lean": "(hε : 0 < ε)",
+   "text": "Let $w$ be a weight, and let $f\\colon\\R\\to\\R$ be continuous with $|f|\\le C$ on $[0,1]$. Then",
+   "problem": "The definition in lines 20–23 permits negative weights, and the proof in line 35 implicitly assumes nonnegativity. For example, take ε = −2, w(x) = 1 + 3 cos(2πx), f(x) = cos(2πx) and C = 1. Then w ≥ −2 globally and m(w) = 1, but m_w(f) = 3/2 > 1.",
+   "correction": "Add ε > 0 to the paper's theorem to match Lean. The weaker condition w ≥ 0 on [0,1] would also suffice for the paper's proof.",
+   "status": "confirmed",
+   "reason": "The paper's Theorem 2.1 is false as stated: for ε < 0 a weight can be negative. With w(x) = 12x − 5 on [0,1], extended by constants, f(x) = 2x − 1 and C = 1, the mean of w is 1 and the weighted mean of f is 2. The paper needs a hypothesis: ε > 0, as in the Lean, or only ε ≥ 0.",
+   "id": "C003"
+  },
+  {
+   "task": "paper",
+   "declaration": "WeightedMean.meanValue",
+   "reader": "codex",
+   "key": "9cf488221d23d7f3dc258007553acb53eca186f945d2495950539fc9f72f09f8",
+   "severity": "remark",
+   "lean": "noncomputable def meanValue (f : ℝ → ℝ) : ℝ := ∫ x in (0 : ℝ)..1, f x",
+   "text": "For a continuous function $f$ on $\\R$, let",
+   "problem": "Lean defines the mean for arbitrary functions, whereas the paper introduces it only for continuous functions. This does not affect agreement on the paper's domain.",
+   "correction": "The existing note correctly states the qualification.",
+   "status": "known",
+   "reason": "The Lean defines the mean for every function, and the two agree for continuous ones. The note says so.",
+   "id": "C004"
+  },
+  {
+   "task": "paper",
+   "declaration": "WeightedMean.Weight.average",
+   "reader": "codex",
+   "key": "feb4be68828e86394f99d27ab16df55a31ff1edb17c33df8d0d750d7e9750750",
+   "severity": "remark",
+   "lean": "noncomputable def Weight.average {ε : ℝ} (w : Weight ε) (f : ℝ → ℝ) : ℝ :=",
+   "text": "The \\emph{weighted mean} of $f$ is $m_w(f)=m(wf)$.",
+   "problem": "Lean accepts arbitrary f. The paper's definition uses m, which lines 15–18 introduce only for continuous functions. The definitions agree in the paper's setting.",
+   "correction": "Qualify the note by saying that the weighted means agree for continuous f.",
+   "status": "corrected",
+   "reason": "The note now says that the two weighted means agree for continuous f.",
+   "id": "C005"
+  },
+  {
+   "task": "paper",
+   "declaration": "WeightedMean.Weight.average",
+   "reader": "codex",
+   "key": "c0d64f6c3f564249cb883ddb191d378ec64e0fd20e89954472ad1a19390845c6",
+   "severity": "remark",
+   "lean": "(w : Weight ε) (f : ℝ → ℝ) : ℝ :=\n  meanValue (fun x ↦ w.fn x * f x)",
+   "text": "For a continuous function $f$ on $\\R$, let",
+   "problem": "Lean defines the weighted mean for arbitrary real-valued functions, while the paper introduces m for continuous functions. The definitions agree throughout the paper's stated setting.",
+   "correction": "No change is needed. The note already explains the scope of the agreement.",
+   "status": "known",
+   "reason": "The Lean defines the weighted mean for every function, and the two agree for continuous ones. The note says so.",
+   "id": "C006"
+  }
+ ]
+}
